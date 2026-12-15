@@ -2145,6 +2145,37 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     removeBtn.disabled=false;downloadBtn.disabled=true;
     setStatus('Photo ready. Tap “Remove Background”.');
   });
+  async function makeMobileFriendlyImage(file){
+    // Reduce very large phone photos before AI inference to lower RAM use.
+    const maxSide=1024;
+    let bitmap;
+    if('createImageBitmap' in window){
+      bitmap=await createImageBitmap(file);
+    }else{
+      const tempURL=URL.createObjectURL(file);
+      try{
+        const img=new Image();
+        img.src=tempURL;
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
+        const canvas=document.createElement('canvas');
+        const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+        canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        const ctx=canvas.getContext('2d',{alpha:false});
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not resize the photo.')),'image/jpeg',0.88));
+      }finally{URL.revokeObjectURL(tempURL);}
+    }
+    try{
+      const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+      canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=canvas.getContext('2d',{alpha:false});
+      ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+      return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not resize the photo.')),'image/jpeg',0.88));
+    }finally{bitmap.close?.();}
+  }
   async function loadEngine(){
     if(removeBackground) return removeBackground;
     setStatus('Connecting to the AI engine… Keep this page open and use a stable internet connection.');
@@ -2162,18 +2193,24 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     busy=true;removeBtn.disabled=true;downloadBtn.disabled=true;
     try{
       const remove=await loadEngine();
-      setStatus('Downloading the AI model. First use can take time; please keep this page open…');
-      const blob=await remove(sourceFile,{
+      setStatus('Preparing a smaller copy of your photo to protect mobile memory…');
+      const mobileImage=await makeMobileFriendlyImage(sourceFile);
+      setStatus('AI is starting in the background. Keep this page open; processing may take a few minutes on a phone…');
+      const blob=await remove(mobileImage,{
         publicPath:'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
         model:'isnet_quint8',
         device:'cpu',
+        proxyToWorker:true,
         debug:true,
         output:{format:'image/png',quality:0.8,type:'foreground'},
         progress:(key,current,total)=>{
-          if(total>0){
+          if(key && key.startsWith('compute:')){
+            const stage=key.replace('compute:','').replace(/[-_]/g,' ');
+            setStatus('AI processing: '+stage+'… Please wait.');
+          } else if(total>0){
             const pct=Math.min(100,Math.round(current/total*100));
-            setStatus('Downloading/preparing AI files: '+pct+'%');
-          } else if(key){ setStatus('Preparing AI model: '+key); }
+            setStatus('Downloading AI files: '+pct+'%');
+          } else if(key){ setStatus('Preparing AI files…'); }
         }
       });
       if(!(blob instanceof Blob) || blob.size===0) throw new Error('AI engine returned an empty image.');
@@ -2183,7 +2220,7 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     }catch(err){
       console.error('Background removal failed:',err);
       const detail=(err && (err.message || err.toString())) ? (err.message || err.toString()) : 'Unknown error';
-      setStatus('Processing failed: '+detail+'. Check internet/model loading, then try a smaller photo.');
+      setStatus('Processing failed: '+detail+'. Try closing other apps and using a smaller photo.');
     }finally{busy=false;removeBtn.disabled=!sourceFile;}
   });
   downloadBtn.addEventListener('click',()=>{
