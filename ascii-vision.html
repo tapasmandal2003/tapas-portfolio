@@ -1,163 +1,30 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#090909"><meta name="description" content="ASCII Vision by Tapas Mandal — portrait text art and live camera."><link rel="icon" type="image/png" href="logo.png.png"><title>ASCII Vision | Tapas Mandal</title><style>
 :root{--bg:#090909;--panel:#121212;--gold:#d7ad62;--gold2:#f2d49a;--text:#f5f1e9;--muted:#aaa39a;--line:rgba(215,173,98,.25)}
-*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(920px,90%);margin:auto}header{border-bottom:1px solid #24211c;background:rgba(9,9,9,.94)}
-nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:2px;color:var(--gold2)}
-.btn{display:inline-block;padding:11px 17px;border:1px solid var(--gold);border-radius:5px;color:var(--gold2);font-weight:bold;font-size:13px}
-main{padding:60px 0 75px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:bold}
-h1{font-size:clamp(38px,8vw,64px);line-height:1.08;margin:12px 0}h1 span{color:var(--gold)}.intro{color:var(--muted);max-width:700px;margin:0 0 30px}
-.ascii-panel{background:linear-gradient(145deg,#15120d,#090909);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 45px rgba(0,0,0,.25)}
-.ascii-intro{color:var(--muted);font-size:14px}.ascii-controls{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
-.ascii-btn{border:1px solid var(--gold);background:#17130d;color:var(--gold2);padding:12px 17px;border-radius:5px;font:700 13px Arial,sans-serif;cursor:pointer}
-.ascii-btn.primary{background:var(--gold);color:#090909}.ascii-btn:disabled{opacity:.45;cursor:not-allowed}
-.ascii-output-wrap{position:relative;min-height:280px;display:grid;place-items:center;overflow:hidden;background:#030504;border:1px solid rgba(215,173,98,.3);border-radius:9px;padding:12px}
-#asciiOutput{width:100%;margin:0;overflow:hidden;white-space:pre;text-align:center;color:#d7ad62;font:clamp(3px,.72vw,7px)/.88 monospace;letter-spacing:0}
-.ascii-placeholder{color:#887653;text-align:center;font-size:13px;line-height:1.8}.ascii-status{color:var(--gold2);font-size:12px;margin-top:12px;min-height:20px}
-.ascii-hint{font-size:12px;color:var(--muted);margin-top:8px}.ascii-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
-footer{padding:25px 0;color:var(--muted);font-size:12px;border-top:1px solid #24211c}
-@media(max-width:600px){nav{height:64px}.ascii-controls{display:grid;grid-template-columns:1fr 1fr}.ascii-btn{padding:11px 8px;font-size:12px}#asciiOutput{font-size:4px}.ascii-output-wrap{min-height:230px;padding:7px}main{padding:42px 0 55px}}
-</style></head><body><header><nav class="wrap"><a class="brand" href="index.html">TAPAS MANDAL</a><a class="btn" href="index.html">← Back to Home</a></nav></header><main class="wrap"><div class="eyebrow">A creative digital experiment</div><h1>ASCII <span>Vision</span></h1><p class="intro">Turn a portrait into living text art. Upload a photo, try your profile portrait, or explore the live camera.</p><section id="ascii-vision">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">A creative digital experiment</div>
-          <h2>ASCII Vision</h2>
-          <p>Turn a portrait into living text art. Upload a photo or try the live camera.</p>
-        </div>
-        <div class="ascii-panel">
-          <div class="ascii-intro">A playful visual experience by Tapas Mandal. Your photo and camera frames are processed directly in your browser; they are not uploaded by this feature.</div>
-          <div class="ascii-controls">
-            <button class="ascii-btn primary" id="asciiMyPortrait" type="button">My ASCII Portrait</button>
-            <label class="ascii-btn" for="asciiPhoto">Upload My Photo</label>
-            <input class="ascii-hidden" id="asciiPhoto" type="file" accept="image/*">
-            <button class="ascii-btn" id="asciiCameraStart" type="button">Start Live Camera</button>
-            <button class="ascii-btn" id="asciiCameraStop" type="button" disabled>Stop Camera</button>
-            <button class="ascii-btn" id="asciiReset" type="button">Reset</button>
-          </div>
-          <div class="ascii-output-wrap">
-            <p class="ascii-placeholder" id="asciiPlaceholder">TAPAS MANDAL<br>ASCII PORTRAIT EXPERIENCE<br><br>UPLOAD A PHOTO OR START YOUR CAMERA</p>
-            <pre id="asciiOutput" aria-label="ASCII portrait" hidden></pre>
-          </div>
-          <p class="ascii-status" id="asciiStatus" role="status" aria-live="polite">SYSTEM READY · Waiting for photo or camera</p>
-          <p class="ascii-hint">Tip: Use a clear, front-facing photo with good lighting. Camera access works on your deployed HTTPS website and requires your permission.</p>
-          <video id="asciiVideo" class="ascii-hidden" autoplay muted playsinline></video>
-          <canvas id="asciiCanvas" class="ascii-hidden"></canvas>
-        </div>
-      </div>
-    </section>
-
-</main><footer><div class="wrap">© 2026 Tapas Mandal · ASCII Vision</div></footer><script>
-/* ASCII Vision: local photo conversion + live camera rendering */
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(920px,90%);margin:auto}header{border-bottom:1px solid #24211c;background:rgba(9,9,9,.94)}nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:2px;color:var(--gold2)}.btn{display:inline-block;padding:11px 17px;border:1px solid var(--gold);border-radius:5px;color:var(--gold2);font-weight:bold;font-size:13px}main{padding:55px 0 75px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:bold}h1{font-size:clamp(38px,8vw,64px);line-height:1.08;margin:12px 0}h1 span{color:var(--gold)}.intro{color:var(--muted);max-width:700px;margin:0 0 28px}.ascii-panel{background:linear-gradient(145deg,#15120d,#090909);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 45px rgba(0,0,0,.25)}.ascii-intro{color:var(--muted);font-size:14px}.ascii-controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.ascii-btn{border:1px solid var(--gold);background:#17130d;color:var(--gold2);padding:12px 17px;border-radius:5px;font:700 13px Arial,sans-serif;cursor:pointer}.ascii-btn.primary{background:var(--gold);color:#090909}.ascii-btn:disabled{opacity:.45;cursor:not-allowed}.ascii-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.preview-box{display:none;margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#080808}.preview-box.visible{display:block}.preview-box img{display:block;width:100%;max-height:280px;object-fit:contain;border-radius:7px;background:#111}.preview-caption{font-size:12px;color:var(--muted);margin:9px 0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.feature{padding:15px;border:1px solid #28231a;border-radius:9px;background:#0d0c0a}.feature b{display:block;color:var(--gold2);font-size:13px;margin-bottom:5px}.feature p{font-size:12px;color:var(--muted)}.privacy{font-size:12px;color:var(--muted);margin-top:18px}.ascii-status{color:var(--gold2);font-size:12px;margin-top:12px;min-height:20px}.ascii-hint{font-size:12px;color:var(--muted);margin-top:8px}.full-view{display:none;position:fixed;inset:0;z-index:9999;background:#030403;padding:14px;overflow:auto}.full-view.open{display:flex;flex-direction:column}.full-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 2px 14px;border-bottom:1px solid #332919}.full-title{color:var(--gold2);font-weight:bold;letter-spacing:1px}.full-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.full-tools .ascii-btn{padding:9px 12px}.ascii-output-wrap{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;background:#020302;border:1px solid rgba(215,173,98,.3);border-radius:9px;padding:10px}.ascii-output-wrap pre{width:max-content;max-width:100%;white-space:pre;text-align:left;color:#d7ad62;font:clamp(4px,.75vw,8px)/.9 monospace;letter-spacing:0}.full-status{color:var(--gold2);font-size:11px;padding:9px 2px}.settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px;color:var(--muted);font-size:12px}.settings input{accent-color:var(--gold)}.settings select{background:#17130d;color:var(--gold2);border:1px solid var(--line);padding:7px;border-radius:5px}footer{padding:25px 0;color:var(--muted);font-size:12px;border-top:1px solid #24211c}@media(max-width:600px){nav{height:64px}.ascii-controls{display:grid;grid-template-columns:1fr 1fr}.ascii-btn{padding:11px 8px;font-size:12px}main{padding:40px 0 55px}.feature-grid{grid-template-columns:1fr}.full-view{padding:8px}.full-head{align-items:flex-start}.full-title{font-size:13px}.ascii-output-wrap pre{font-size:4px}.preview-box img{max-height:220px}}
+</head><body><header><nav class="wrap"><a class="brand" href="index.html">TAPAS MANDAL</a><a class="btn" href="index.html">← Back to Home</a></nav></header><main class="wrap"><div class="eyebrow">A creative digital experiment</div><h1>ASCII <span>Vision</span></h1><p class="intro">Transform your photo into a detailed portrait made entirely from text characters. Preview first, then open your artwork in a distraction-free full-screen view.</p>
+<section id="ascii-vision"><div class="ascii-panel"><p class="ascii-intro">Choose your own photo, use the sample portrait, or explore the live camera. Adjust the character density and style after opening your artwork.</p>
+<div class="ascii-controls"><button class="ascii-btn" id="asciiMyPortrait" type="button">Use My Portrait</button><label class="ascii-btn" for="asciiPhoto">Upload a Photo</label><input class="ascii-hidden" id="asciiPhoto" type="file" accept="image/*"><button class="ascii-btn" id="asciiCameraStart" type="button">Start Live Camera</button><button class="ascii-btn" id="asciiReset" type="button">Reset</button></div>
+<div class="preview-box" id="previewBox"><img id="photoPreview" alt="Selected photo preview"><p class="preview-caption" id="previewCaption">Your photo is ready. Tap Start ASCII Vision to create your portrait.</p><button class="ascii-btn primary" id="startVision" type="button">Start ASCII Vision ↗</button></div>
+<p class="ascii-status" id="asciiStatus" role="status" aria-live="polite">SYSTEM READY · Choose a photo or start the camera</p><p class="ascii-hint">Best result: use a clear, front-facing photo with good lighting. Camera works on your HTTPS website after you allow permission.</p></div>
+<div class="feature-grid"><div class="feature"><b>PHOTO TO ASCII</b><p>Convert your portrait into a unique text-art image.</p></div><div class="feature"><b>LIVE CAMERA</b><p>See your camera view transform into ASCII characters in real time.</p></div><div class="feature"><b>FULL-SCREEN VIEW</b><p>Focus on your artwork, copy it, or save it as a text file.</p></div></div><p class="privacy">Privacy: your selected photo and camera frames are processed locally in your browser. This feature does not upload them to a server.</p></section></main>
+<div class="full-view" id="fullView" aria-hidden="true"><div class="full-head"><div class="full-title">ASCII VISION · FULL SCREEN</div><button class="ascii-btn" id="closeFull" type="button">✕ Close</button></div><div class="full-tools"><button class="ascii-btn" id="copyAscii" type="button">Copy Art</button><button class="ascii-btn" id="downloadAscii" type="button">Download .TXT</button><button class="ascii-btn" id="flipAscii" type="button">Flip: Off</button></div><div class="settings"><label for="density">Detail</label><input id="density" type="range" min="45" max="150" value="95"><span id="densityValue">95 columns</span><label for="charStyle">Character set</label><select id="charStyle"><option value="@%#*+=-:. ">Classic</option><option value="█▓▒░ ">Block</option><option value="MWNXK0Okxdolc:. ">Bold</option></select></div><div class="ascii-output-wrap"><pre id="asciiOutput" aria-label="ASCII portrait"></pre></div><p class="full-status" id="fullStatus">YOUR ARTWORK · Ready</p></div>
+<video id="asciiVideo" class="ascii-hidden" autoplay muted playsinline></video><canvas id="asciiCanvas" class="ascii-hidden"></canvas>
+<footer><div class="wrap">© 2026 Tapas Mandal · ASCII Vision</div></footer><script>
 (function(){
-  const photoInput=document.getElementById('asciiPhoto');
-  const myPortraitBtn=document.getElementById('asciiMyPortrait');
-  const output=document.getElementById('asciiOutput');
-  const placeholder=document.getElementById('asciiPlaceholder');
-  const status=document.getElementById('asciiStatus');
-  const video=document.getElementById('asciiVideo');
-  const canvas=document.getElementById('asciiCanvas');
-  const startBtn=document.getElementById('asciiCameraStart');
-  const stopBtn=document.getElementById('asciiCameraStop');
-  const resetBtn=document.getElementById('asciiReset');
-  if(!photoInput||!output||!canvas)return;
-
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  const chars='@%#*+=-:. ';
-  let stream=null, animationId=0, lastFrame=0, activeUrl=null, sourceMode='idle';
-
-  function setStatus(message){status.textContent=message;}
-  function showOutput(){placeholder.hidden=true;output.hidden=false;}
-  function stopCamera(){
-    if(animationId)cancelAnimationFrame(animationId);
-    animationId=0;
-    if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}
-    video.pause();video.srcObject=null;
-    stopBtn.disabled=true;startBtn.disabled=false;
-    if(sourceMode==='camera')sourceMode='idle';
-  }
-  function render(source,isVideo){
-    const sourceWidth=isVideo?source.videoWidth:source.naturalWidth;
-    const sourceHeight=isVideo?source.videoHeight:source.naturalHeight;
-    if(!sourceWidth||!sourceHeight)return;
-    const columns=Math.min(window.innerWidth<600?64:105,Math.max(35,Math.floor((window.innerWidth-55)/(window.innerWidth<600?5:7))));
-    const rows=Math.max(12,Math.round(columns*(sourceHeight/sourceWidth)*0.48));
-    canvas.width=columns;canvas.height=rows;
-    ctx.drawImage(source,0,0,columns,rows);
-    const pixels=ctx.getImageData(0,0,columns,rows).data;
-    let result='';
-    for(let y=0;y<rows;y++){
-      for(let x=0;x<columns;x++){
-        const i=(y*columns+x)*4;
-        const brightness=(pixels[i]*.299+pixels[i+1]*.587+pixels[i+2]*.114)/255;
-        const index=Math.min(chars.length-1,Math.floor((1-brightness)*(chars.length-1)));
-        result+=chars[index];
-      }
-      if(y<rows-1)result+='\n';
-    }
-    output.textContent=result;
-    showOutput();
-  }
-  function liveFrame(timestamp){
-    if(!stream)return;
-    if(timestamp-lastFrame>85 && video.readyState>=2){
-      render(video,true);lastFrame=timestamp;
-    }
-    animationId=requestAnimationFrame(liveFrame);
-  }
-  if(myPortraitBtn){
-    myPortraitBtn.addEventListener('click',function(){
-      stopCamera();
-      const portrait=new Image();
-      portrait.onload=function(){
-        sourceMode='photo';render(portrait,false);
-        setStatus('TAPAS MANDAL · PROFILE PORTRAIT CONVERTED');
-      };
-      portrait.onerror=function(){
-        setStatus('Profile photo tapas-png.png was not found. Upload your photo instead.');
-      };
-      portrait.src='tapas-png.png';
-    });
-  }
-  photoInput.addEventListener('change',function(){
-    const file=this.files&&this.files[0];
-    if(!file)return;
-    if(!file.type.startsWith('image/')){setStatus('Please choose an image file.');return;}
-    stopCamera();
-    if(activeUrl)URL.revokeObjectURL(activeUrl);
-    activeUrl=URL.createObjectURL(file);
-    const img=new Image();
-    img.onload=function(){
-      sourceMode='photo';render(img,false);
-      setStatus('PHOTO CONVERTED · '+file.name);
-      URL.revokeObjectURL(activeUrl);activeUrl=null;
-    };
-    img.onerror=function(){setStatus('Could not read this image. Please try another photo.');};
-    img.src=activeUrl;
-  });
-  startBtn.addEventListener('click',async function(){
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-      setStatus('Camera is not supported here. Open the website in a modern browser over HTTPS.');return;
-    }
-    stopCamera();
-    try{
-      setStatus('Waiting for camera permission…');
-      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-      video.srcObject=stream;
-      await video.play();
-      sourceMode='camera';startBtn.disabled=true;stopBtn.disabled=false;
-      setStatus('LIVE CAMERA ACTIVE · Your video stays in this browser');
-      lastFrame=0;animationId=requestAnimationFrame(liveFrame);
-    }catch(error){
-      stopCamera();
-      setStatus(error&&error.name==='NotAllowedError'?'Camera permission was denied. Allow camera access in your browser settings.':'Camera could not start. Check camera availability and try again.');
-    }
-  });
-  stopBtn.addEventListener('click',function(){stopCamera();setStatus('CAMERA STOPPED');});
-  resetBtn.addEventListener('click',function(){
-    stopCamera();
-    if(activeUrl){URL.revokeObjectURL(activeUrl);activeUrl=null;}
-    photoInput.value='';output.textContent='';output.hidden=true;placeholder.hidden=false;
-    sourceMode='idle';setStatus('SYSTEM READY · Waiting for photo or camera');
-  });
-  window.addEventListener('pagehide',stopCamera);
+ const photoInput=document.getElementById('asciiPhoto'),previewBox=document.getElementById('previewBox'),preview=document.getElementById('photoPreview'),previewCaption=document.getElementById('previewCaption'),startVision=document.getElementById('startVision'),myPortrait=document.getElementById('asciiMyPortrait'),cameraBtn=document.getElementById('asciiCameraStart'),resetBtn=document.getElementById('asciiReset'),status=document.getElementById('asciiStatus'),full=document.getElementById('fullView'),output=document.getElementById('asciiOutput'),video=document.getElementById('asciiVideo'),canvas=document.getElementById('asciiCanvas'),closeFull=document.getElementById('closeFull'),density=document.getElementById('density'),densityValue=document.getElementById('densityValue'),charStyle=document.getElementById('charStyle'),fullStatus=document.getElementById('fullStatus');
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});let chosenImage=null,chosenName='',stream=null,raf=0,lastFrame=0,flip=false,live=false;
+ function setStatus(t){status.textContent=t;}function openFull(){full.classList.add('open');full.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}function closeViewer(){full.classList.remove('open');full.setAttribute('aria-hidden','true');document.body.style.overflow='';if(live)stopCamera();}
+ function stopCamera(){if(raf)cancelAnimationFrame(raf);raf=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.pause();video.srcObject=null;live=false;cameraBtn.disabled=false;}
+ function render(source,isVideo){let w=isVideo?source.videoWidth:source.naturalWidth,h=isVideo?source.videoHeight:source.naturalHeight;if(!w||!h)return;let cols=Number(density.value),rows=Math.max(15,Math.round(cols*(h/w)*.48));canvas.width=cols;canvas.height=rows;ctx.save();if(flip){ctx.translate(cols,0);ctx.scale(-1,1);}ctx.drawImage(source,0,0,cols,rows);ctx.restore();let px=ctx.getImageData(0,0,cols,rows).data,chars=charStyle.value,out='';for(let y=0;y<rows;y++){for(let x=0;x<cols;x++){let i=(y*cols+x)*4,b=(px[i]*.299+px[i+1]*.587+px[i+2]*.114)/255,idx=Math.min(chars.length-1,Math.floor((1-b)*(chars.length-1)));out+=chars[idx];}if(y<rows-1)out+='\n';}output.textContent=out;}
+ function openPhoto(){if(!chosenImage)return;openFull();render(chosenImage,false);fullStatus.textContent='PHOTO ARTWORK · '+chosenName;}
+ function useImage(img,name){chosenImage=img;chosenName=name;preview.src=img.src;previewBox.classList.add('visible');previewCaption.textContent=name+' · Preview ready. Tap Start ASCII Vision to open your full-screen artwork.';startVision.disabled=false;setStatus('PHOTO READY · Preview your image, then start ASCII Vision');}
+ photoInput.addEventListener('change',function(){let f=this.files&&this.files[0];if(!f)return;if(!f.type.startsWith('image/')){setStatus('Please select a valid image file.');return;}stopCamera();let url=URL.createObjectURL(f),img=new Image();img.onload=()=>{useImage(img,f.name);URL.revokeObjectURL(url);};img.onerror=()=>{URL.revokeObjectURL(url);setStatus('Could not load this photo. Please try another image.');};img.src=url;});
+ startVision.addEventListener('click',openPhoto);
+ myPortrait.addEventListener('click',()=>{stopCamera();let img=new Image();img.onload=()=>useImage(img,'Tapas profile portrait');img.onerror=()=>setStatus('tapas-png.png not found. Please upload your own photo.');img.src='tapas-png.png';});
+ cameraBtn.addEventListener('click',async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setStatus('Camera needs a modern browser and HTTPS connection.');return;}try{setStatus('Waiting for camera permission…');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=stream;await video.play();live=true;cameraBtn.disabled=true;openFull();fullStatus.textContent='LIVE CAMERA · Your video stays on this device';lastFrame=0;function frame(t){if(!live)return;if(t-lastFrame>90&&video.readyState>=2){render(video,true);lastFrame=t;}raf=requestAnimationFrame(frame);}raf=requestAnimationFrame(frame);}catch(e){stopCamera();setStatus(e.name==='NotAllowedError'?'Camera permission denied. Allow camera access in browser settings.':'Camera could not start. Check camera availability and try again.');}});
+ closeFull.addEventListener('click',closeViewer);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&full.classList.contains('open'))closeViewer();});density.addEventListener('input',()=>{densityValue.textContent=density.value+' columns';if(live)render(video,true);else if(full.classList.contains('open')&&chosenImage)render(chosenImage,false);});charStyle.addEventListener('change',()=>{if(live)render(video,true);else if(chosenImage&&full.classList.contains('open'))render(chosenImage,false);});document.getElementById('flipAscii').addEventListener('click',e=>{flip=!flip;e.currentTarget.textContent='Flip: '+(flip?'On':'Off');if(live)render(video,true);else if(chosenImage&&full.classList.contains('open'))render(chosenImage,false);});
+ document.getElementById('copyAscii').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.textContent);fullStatus.textContent='COPIED · ASCII art copied to clipboard';}catch(e){fullStatus.textContent='Copy not available in this browser. Use Download .TXT.';}});
+ document.getElementById('downloadAscii').addEventListener('click',()=>{let blob=new Blob([output.textContent],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tapas-ascii-portrait.txt';a.click();URL.revokeObjectURL(url);fullStatus.textContent='DOWNLOAD STARTED · tapas-ascii-portrait.txt';});
+ resetBtn.addEventListener('click',()=>{stopCamera();chosenImage=null;chosenName='';photoInput.value='';preview.removeAttribute('src');previewBox.classList.remove('visible');if(full.classList.contains('open'))closeViewer();output.textContent='';setStatus('SYSTEM READY · Choose a photo or start the camera');});window.addEventListener('pagehide',stopCamera);
 })();
 </script></body></html>
