@@ -2147,9 +2147,14 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
   });
   async function loadEngine(){
     if(removeBackground) return removeBackground;
-    setStatus('Loading the AI engine for the first time… Please keep this page open.');
-    const module = await import('https://esm.sh/@imgly/background-removal@1.7.0');
-    removeBackground = module.default;
+    setStatus('Connecting to the AI engine… Keep this page open and use a stable internet connection.');
+    // jsDelivr's browser ESM build bundles the library dependencies more reliably
+    // for a standalone HTML page than the previous unbundled esm.sh import.
+    const module = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+    removeBackground = module.default || module.removeBackground;
+    if(typeof removeBackground !== 'function'){
+      throw new Error('The background-removal module loaded, but its main function was not found.');
+    }
     return removeBackground;
   }
   removeBtn.addEventListener('click', async () => {
@@ -2157,16 +2162,28 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     busy=true;removeBtn.disabled=true;downloadBtn.disabled=true;
     try{
       const remove=await loadEngine();
-      setStatus('AI is removing the background. This can take a little while on a phone…');
-      const blob=await remove(sourceFile,{progress:(key,current,total)=>{
-        if(total>0){const pct=Math.round(current/total*100);setStatus('Preparing AI files: '+pct+'%');}
-      }});
+      setStatus('Downloading the AI model. First use can take time; please keep this page open…');
+      const blob=await remove(sourceFile,{
+        publicPath:'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
+        model:'isnet_quint8',
+        device:'cpu',
+        debug:true,
+        output:{format:'image/png',quality:0.8,type:'foreground'},
+        progress:(key,current,total)=>{
+          if(total>0){
+            const pct=Math.min(100,Math.round(current/total*100));
+            setStatus('Downloading/preparing AI files: '+pct+'%');
+          } else if(key){ setStatus('Preparing AI model: '+key); }
+        }
+      });
+      if(!(blob instanceof Blob) || blob.size===0) throw new Error('AI engine returned an empty image.');
       clearURL(resultURL);resultBlob=blob;resultURL=URL.createObjectURL(blob);
       result.src=resultURL;downloadBtn.disabled=false;
       setStatus('Done! Your background is transparent. You can now download the PNG.');
     }catch(err){
       console.error('Background removal failed:',err);
-      setStatus('Could not process this photo. Check your internet connection and try a smaller image or another browser.');
+      const detail=(err && (err.message || err.toString())) ? (err.message || err.toString()) : 'Unknown error';
+      setStatus('Processing failed: '+detail+'. Check internet/model loading, then try a smaller photo.');
     }finally{busy=false;removeBtn.disabled=!sourceFile;}
   });
   downloadBtn.addEventListener('click',()=>{
