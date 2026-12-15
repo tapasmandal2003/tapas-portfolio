@@ -1442,6 +1442,30 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
 }
     
 
+
+
+/* FEATURED PREMIUM FEATURES MENU ITEM + NESTED TOOLS */
+.premium-feature-group{width:100%;}
+.premium-menu .premium-feature-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 12px;border:1px solid #e2b96d;border-radius:10px;
+  background:linear-gradient(120deg,#f0cf8a,#b9873e,#e5bd72);
+  color:#171008;font:700 14px Arial,Helvetica,sans-serif;letter-spacing:.25px;
+  cursor:pointer;box-shadow:0 0 13px rgba(215,173,98,.32),inset 0 1px rgba(255,255,255,.35);
+  animation:premiumGlow 2.8s ease-in-out infinite;
+}
+.premium-feature-trigger:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.premium-feature-arrow{font-size:20px;line-height:1;transition:transform .25s ease;}
+.premium-feature-trigger[aria-expanded="true"] .premium-feature-arrow{transform:rotate(180deg);}
+.premium-feature-submenu{display:none;margin:8px 0 2px 12px;padding:8px;background:#0c0c0c;border:1px solid rgba(215,173,98,.38);border-radius:10px;}
+.premium-feature-submenu.open{display:block;animation:premiumSubReveal .25s ease both;}
+.premium-menu .premium-feature-submenu a{display:flex;justify-content:space-between;align-items:center;background:#19140d;border-color:rgba(215,173,98,.42);color:var(--gold2);font-size:13px;}
+.premium-menu .premium-feature-submenu a:hover{background:var(--gold);color:#090909;}
+.premium-coming-soon{padding:9px 8px 3px;color:#928777;font-size:10px;text-align:center;letter-spacing:.3px;}
+@keyframes premiumGlow{0%,100%{box-shadow:0 0 9px rgba(215,173,98,.22)}50%{box-shadow:0 0 19px rgba(215,173,98,.52)}}
+@keyframes premiumSubReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.premium-feature-trigger{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1477,7 +1501,15 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
     <a href="#skills">Capabilities</a>
     <a href="#services">Services</a>
     <a href="#work">Portfolio</a>
-    <a href="ascii-vision.html">ASCII Vision</a>
+    <div class="premium-feature-group">
+      <button class="premium-feature-trigger" id="premiumFeatureToggle" type="button" aria-expanded="false">
+        <span>✦ &nbsp; Premium Features</span><span class="premium-feature-arrow">⌄</span>
+      </button>
+      <div class="premium-feature-submenu" id="premiumFeatureSubmenu">
+        <a href="ascii-vision.html">ASCII Vision <span>↗</span></a>
+        <div class="premium-coming-soon">More creative tools coming soon</div>
+      </div>
+    </div>
     <a href="#contact">Contact</a>
     <a href="https://www.fiverr.com/tapasmandal00" target="_blank" rel="noopener noreferrer">Fiverr </a>
     <a href="https://www.instagram.com/_tapas_mandal_/" target="_blank" rel="noopener noreferrer">Instagram </a>
@@ -1732,11 +1764,21 @@ backToTop.addEventListener("click", function() {
 <script>
 const menuToggle = document.getElementById("menuToggle");
 const premiumMenu = document.getElementById("premiumMenu");
-
+const premiumFeatureToggle = document.getElementById("premiumFeatureToggle");
+const premiumFeatureSubmenu = document.getElementById("premiumFeatureSubmenu");
+if (premiumFeatureToggle && premiumFeatureSubmenu) {
+  premiumFeatureToggle.addEventListener("click", function(event) {
+    event.stopPropagation();
+    const open = premiumFeatureSubmenu.classList.toggle("open");
+    premiumFeatureToggle.setAttribute("aria-expanded", String(open));
+  });
+}
 function closeMenu() {
   premiumMenu.classList.remove("active");
   menuToggle.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
+  if (premiumFeatureSubmenu) premiumFeatureSubmenu.classList.remove("open");
+  if (premiumFeatureToggle) premiumFeatureToggle.setAttribute("aria-expanded", "false");
 }
 
 menuToggle.addEventListener("click", function(event) {
