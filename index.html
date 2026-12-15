@@ -2084,6 +2084,13 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
       <button class="bgstudio-btn" id="bgStudioDownload" type="button" disabled>↓ Download PNG</button>
       <button class="bgstudio-btn" id="bgStudioReset" type="button">Reset</button>
     </div>
+    <div class="bgstudio-options" style="margin-top:4px">
+      <label for="bgStudioQuality">Edge quality:</label>
+      <select id="bgStudioQuality" class="bgstudio-btn" style="max-width:100%;background:#17130d;color:var(--gold2)">
+        <option value="standard">Standard · mobile friendly</option>
+        <option value="high">High detail · slower</option>
+      </select>
+    </div>
     <div class="bgstudio-preview">
       <figure><figcaption>ORIGINAL PHOTO</figcaption><img id="bgStudioOriginal" alt="Original photo preview"></figure>
       <figure><figcaption>BACKGROUND REMOVED</figcaption><img id="bgStudioResult" alt="Background removed preview"></figure>
@@ -2096,7 +2103,7 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
       <label for="bgStudioColor">Custom</label><input id="bgStudioColor" type="color" value="#d7ad62">
     </div>
     <p class="bgstudio-status" id="bgStudioStatus" role="status" aria-live="polite">Choose a photo to begin.</p>
-    <p class="bgstudio-note">Processing runs on your device; your photo is not uploaded to a background-removal server. The first use downloads the AI model and may take time or use significant phone memory. This tool uses IMG.LY Background Removal, licensed under AGPL-3.0. <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:underline">View source and licence</a>.</p>
+    <p class="bgstudio-note">High detail mode downloads a larger AI model and uses more phone memory; use Standard if your phone slows down. Processing runs on your device; your photo is not uploaded to a background-removal server. This tool uses IMG.LY Background Removal, licensed under AGPL-3.0. <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:underline">View source and licence</a>.</p>
   </div>
 </div>
 
@@ -2113,6 +2120,7 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
   const resetBtn = document.getElementById('bgStudioReset');
   const status = document.getElementById('bgStudioStatus');
   const colorPicker = document.getElementById('bgStudioColor');
+  const qualityPicker = document.getElementById('bgStudioQuality');
   let sourceFile = null, sourceURL = '', resultURL = '', resultBlob = null, removeBackground = null, busy = false;
 
   function show(){ modal.classList.add('active'); document.body.style.overflow='hidden'; }
@@ -2145,9 +2153,9 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     removeBtn.disabled=false;downloadBtn.disabled=true;
     setStatus('Photo ready. Tap “Remove Background”.');
   });
-  async function makeMobileFriendlyImage(file){
-    // Reduce very large phone photos before AI inference to lower RAM use.
-    const maxSide=1024;
+  async function makeMobileFriendlyImage(file,maxSide){
+    // Standard mode reduces memory use; High detail preserves more fine hair/edge detail.
+    maxSide = maxSide || 1024;
     let bitmap;
     if('createImageBitmap' in window){
       bitmap=await createImageBitmap(file);
@@ -2194,11 +2202,12 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     try{
       const remove=await loadEngine();
       setStatus('Preparing a smaller copy of your photo to protect mobile memory…');
-      const mobileImage=await makeMobileFriendlyImage(sourceFile);
-      setStatus('AI is starting in the background. Keep this page open; processing may take a few minutes on a phone…');
+      const highDetail=qualityPicker.value==='high';
+      const mobileImage=await makeMobileFriendlyImage(sourceFile,highDetail?1280:1024);
+      setStatus(highDetail?'High-detail AI is starting. This mode may take longer and use more phone memory…':'AI is starting in mobile-friendly mode. Keep this page open…');
       const blob=await remove(mobileImage,{
         publicPath:'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
-        model:'isnet_quint8',
+        model:highDetail?'isnet_fp16':'isnet_quint8',
         device:'cpu',
         proxyToWorker:true,
         debug:true,
