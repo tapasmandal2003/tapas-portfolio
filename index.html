@@ -2057,6 +2057,29 @@ body[data-theme="light"] .btn:hover, body[data-theme="light"] #contact form butt
 .bgstudio-options{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:13px}
 .bgstudio-options input[type=color]{width:42px;height:36px;border:1px solid var(--gold);background:#111;border-radius:6px;padding:2px}
 .bgstudio-status{min-height:24px;color:var(--gold2);font-size:13px;margin-top:14px;line-height:1.5}
+
+/* FUTURISTIC BACKGROUND REMOVAL LOADER */
+.bgstudio-loader{display:none;position:relative;margin:12px 0 18px;padding:15px 16px 14px;border:1px solid rgba(215,173,98,.48);border-radius:12px;background:linear-gradient(110deg,rgba(215,173,98,.10),rgba(15,13,10,.96) 45%,rgba(215,173,98,.06));overflow:hidden;box-shadow:inset 0 0 22px rgba(215,173,98,.06),0 8px 28px rgba(0,0,0,.22)}
+.bgstudio-loader.active{display:block;animation:studioLoaderIn .35s ease both}
+.bgstudio-loader:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,rgba(242,212,154,.10) 48%,transparent 70%);transform:translateX(-100%);animation:studioScan 2.4s linear infinite;pointer-events:none}
+.bgstudio-loader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.bgstudio-loader-label{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1.6px}
+.bgstudio-loader-state{color:#c8bda9;font-size:11px;letter-spacing:.5px}
+.bgstudio-loader-track{height:5px;margin:13px 0 10px;border-radius:99px;background:#332a1d;overflow:hidden;position:relative;z-index:1}
+.bgstudio-loader-fill{height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#9b7137,#f6dda7,#c4944b);box-shadow:0 0 12px rgba(242,212,154,.55);animation:studioLoad 1.5s ease-in-out infinite alternate}
+.bgstudio-loader.done .bgstudio-loader-fill{width:100%;animation:none}
+.bgstudio-loader.done .bgstudio-loader-track{background:#4b3b20}
+.bgstudio-loader.error .bgstudio-loader-fill{background:#bd765c;animation:none;width:100%}
+.bgstudio-loader-status{position:relative;z-index:1;color:#d9c8a6;font-size:12px;line-height:1.5;min-height:18px}
+.bgstudio-loader-pulse{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#f2d49a;box-shadow:0 0 10px #f2d49a;animation:studioPulse 1s ease-in-out infinite alternate}
+.bgstudio-loader.done .bgstudio-loader-pulse{background:#9bc58d;box-shadow:0 0 10px #9bc58d;animation:none}
+.bgstudio-loader.error .bgstudio-loader-pulse{background:#df9276;box-shadow:0 0 10px #df9276;animation:none}
+@keyframes studioLoad{from{transform:translateX(-8%);width:28%}to{transform:translateX(230%);width:42%}}
+@keyframes studioScan{to{transform:translateX(100%)}}
+@keyframes studioPulse{to{opacity:.35;transform:scale(.75)}}
+@keyframes studioLoaderIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.bgstudio-loader:before,.bgstudio-loader-fill,.bgstudio-loader-pulse{animation:none!important}}
+
 .bgstudio-note{color:#938a7c;font-size:11px;line-height:1.6;margin-top:14px}
 @media(max-width:600px){.bgstudio-preview{grid-template-columns:1fr}.bgstudio-preview img{height:220px}.bgstudio-shell{margin:4px auto}.bgstudio-actions .bgstudio-btn{flex:1}}
 body[data-theme="light"] #backgroundStudio{background:rgba(25,20,13,.94)}
@@ -2083,6 +2106,11 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
       <button class="bgstudio-btn primary" id="bgStudioRemove" type="button" disabled>✦ Remove Background</button>
       <button class="bgstudio-btn" id="bgStudioDownload" type="button" disabled>↓ Download PNG</button>
       <button class="bgstudio-btn" id="bgStudioReset" type="button">Reset</button>
+    </div>
+    <div class="bgstudio-loader" id="bgStudioLoader" aria-live="polite" aria-hidden="true">
+      <div class="bgstudio-loader-top"><span class="bgstudio-loader-label">✦ AI BACKGROUND ENGINE</span><span class="bgstudio-loader-state" id="bgStudioLoaderState">INITIALIZING</span></div>
+      <div class="bgstudio-loader-track"><div class="bgstudio-loader-fill" id="bgStudioLoaderFill"></div></div>
+      <div class="bgstudio-loader-status"><span class="bgstudio-loader-pulse"></span><span id="bgStudioLoaderText">Preparing your image…</span></div>
     </div>
     <div class="bgstudio-options" style="margin-top:4px">
       <label for="bgStudioQuality">Edge quality:</label>
@@ -2119,6 +2147,9 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
   const downloadBtn = document.getElementById('bgStudioDownload');
   const resetBtn = document.getElementById('bgStudioReset');
   const status = document.getElementById('bgStudioStatus');
+  const loader = document.getElementById('bgStudioLoader');
+  const loaderText = document.getElementById('bgStudioLoaderText');
+  const loaderState = document.getElementById('bgStudioLoaderState');
   const colorPicker = document.getElementById('bgStudioColor');
   const qualityPicker = document.getElementById('bgStudioQuality');
   let sourceFile = null, sourceURL = '', resultURL = '', resultBlob = null, removeBackground = null, busy = false;
@@ -2131,6 +2162,11 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && modal.classList.contains('active')) hide(); });
 
   function setStatus(message){ status.textContent = message; }
+  function setLoader(message,state){
+    loader.classList.add('active');loader.classList.remove('done','error');
+    loader.setAttribute('aria-hidden','false');loaderText.textContent=message;
+    loaderState.textContent=state||'PROCESSING';
+  }
   function clearURL(url){ if(url) URL.revokeObjectURL(url); }
   function reset(){
     if(busy) return;
@@ -2140,6 +2176,7 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     removeBtn.disabled=true;downloadBtn.disabled=true;
     result.style.backgroundColor='#111';
     setStatus('Choose a photo to begin.');
+    loader.classList.remove('active','done','error');loader.setAttribute('aria-hidden','true');
   }
   fileInput.addEventListener('change', () => {
     if(busy) return;
@@ -2152,6 +2189,7 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     original.src=sourceURL;result.removeAttribute('src');
     removeBtn.disabled=false;downloadBtn.disabled=true;
     setStatus('Photo ready. Tap “Remove Background”.');
+    loader.classList.remove('active','done','error');loader.setAttribute('aria-hidden','true');
   });
   async function makeMobileFriendlyImage(file,maxSide){
     // Standard mode reduces memory use; High detail preserves more fine hair/edge detail.
@@ -2199,12 +2237,17 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
   removeBtn.addEventListener('click', async () => {
     if(!sourceFile || busy) return;
     busy=true;removeBtn.disabled=true;downloadBtn.disabled=true;
+    setLoader('Connecting to the AI engine…','INITIALIZING');
+    setStatus('AI background removal is running…');
     try{
       const remove=await loadEngine();
+      setLoader('Preparing a mobile-friendly copy of your photo…','PREPARING IMAGE');
       setStatus('Preparing a smaller copy of your photo to protect mobile memory…');
       const highDetail=qualityPicker.value==='high';
       const mobileImage=await makeMobileFriendlyImage(sourceFile,highDetail?1280:1024);
-      setStatus(highDetail?'High-detail AI is starting. This mode may take longer and use more phone memory…':'AI is starting in mobile-friendly mode. Keep this page open…');
+      const startMessage=highDetail?'High-detail AI is working. This may take longer…':'AI is detecting the subject and refining its edges…';
+      setLoader(startMessage,'AI PROCESSING');
+      setStatus(startMessage+' Keep this page open.');
       const blob=await remove(mobileImage,{
         publicPath:'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
         model:highDetail?'isnet_fp16':'isnet_quint8',
@@ -2215,20 +2258,26 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
         progress:(key,current,total)=>{
           if(key && key.startsWith('compute:')){
             const stage=key.replace('compute:','').replace(/[-_]/g,' ');
-            setStatus('AI processing: '+stage+'… Please wait.');
+            const message='AI processing: '+stage+'… Please wait.';
+            setLoader(message,'REFINING EDGES');setStatus(message);
           } else if(total>0){
             const pct=Math.min(100,Math.round(current/total*100));
-            setStatus('Downloading AI files: '+pct+'%');
-          } else if(key){ setStatus('Preparing AI files…'); }
+            const message='Downloading AI files: '+pct+'%';
+            setLoader(message,'DOWNLOADING AI MODEL');setStatus(message);
+          } else if(key){ setLoader('Preparing AI files…','PREPARING MODEL');setStatus('Preparing AI files…'); }
         }
       });
       if(!(blob instanceof Blob) || blob.size===0) throw new Error('AI engine returned an empty image.');
       clearURL(resultURL);resultBlob=blob;resultURL=URL.createObjectURL(blob);
       result.src=resultURL;downloadBtn.disabled=false;
+      loader.classList.remove('error');loader.classList.add('done');
+      loaderState.textContent='COMPLETE';loaderText.textContent='Background removed successfully. Your transparent PNG is ready.';
       setStatus('Done! Your background is transparent. You can now download the PNG.');
     }catch(err){
       console.error('Background removal failed:',err);
       const detail=(err && (err.message || err.toString())) ? (err.message || err.toString()) : 'Unknown error';
+      loader.classList.remove('done');loader.classList.add('error');
+      loaderState.textContent='NEEDS ATTENTION';loaderText.textContent='Processing failed. '+detail;
       setStatus('Processing failed: '+detail+'. Try closing other apps and using a smaller photo.');
     }finally{busy=false;removeBtn.disabled=!sourceFile;}
   });
