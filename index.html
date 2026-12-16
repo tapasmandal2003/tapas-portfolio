@@ -2095,44 +2095,77 @@ body[data-theme="light"] .bgstudio-shell{background:#fffdf8;color:#211b12}
 body[data-theme="light"] .bgstudio-upload{background:#f8f0e2}
 body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-color:#d8bd8d}
 
-/* HOMEPAGE PREMIUM FEATURES BUTTON */
 
-.home-premium-wrap {
-  margin-top: 28px;
-  margin-bottom: -18px;
+/* PREMIUM FEATURES - HERO HIGHLIGHT */
+.home-premium-wrap{
+  width:100%;
+  margin:30px 0 18px;
+  display:flex;
+  justify-content:flex-start;
+}
+.home-premium-btn{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:min(100%,460px);
+  min-height:82px;
+  padding:22px 28px;
+  border:2px solid var(--gold2);
+  border-radius:12px;
+  background:linear-gradient(115deg,#2b2112 0%,#17120b 48%,#302313 100%);
+  color:var(--gold2);
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:3px;
+  cursor:pointer;
+  overflow:hidden;
+  box-shadow:0 0 0 1px rgba(215,173,98,.12),0 8px 28px rgba(0,0,0,.35),0 0 24px rgba(215,173,98,.22),inset 0 0 22px rgba(215,173,98,.08);
+  animation:homePremiumPulse 2.8s ease-in-out infinite;
+  transition:transform .3s ease,background .3s ease,box-shadow .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.home-premium-btn::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-60%;
+  left:-70%;
+  width:45%;
+  height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,235,190,.22),transparent);
+  transform:rotate(22deg);
+  animation:homePremiumShine 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.home-premium-btn span{position:relative;z-index:1}
+.home-premium-btn span:first-child{font-size:23px}
+.home-premium-btn span:last-child{margin-left:2px;font-size:20px}
+.home-premium-btn:hover{
+  transform:translateY(-4px) scale(1.01);
+  background:linear-gradient(115deg,#f0cf8a,#b9873e,#e5bd72);
+  color:#090909;
+  box-shadow:0 12px 34px rgba(215,173,98,.32),0 0 30px rgba(215,173,98,.4);
+}
+.home-premium-btn:active{transform:scale(.98)}
+@keyframes homePremiumPulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(215,173,98,.12),0 8px 28px rgba(0,0,0,.35),0 0 18px rgba(215,173,98,.16),inset 0 0 22px rgba(215,173,98,.06)}
+  50%{box-shadow:0 0 0 1px rgba(242,212,154,.3),0 8px 30px rgba(0,0,0,.35),0 0 30px rgba(215,173,98,.38),inset 0 0 25px rgba(215,173,98,.13)}
+}
+@keyframes homePremiumShine{
+  0%,35%{left:-70%}
+  75%,100%{left:140%}
+}
+@media(max-width:600px){
+  .home-premium-wrap{margin:26px 0 16px}
+  .home-premium-btn{width:100%;max-width:460px;min-height:78px;padding:20px 16px;font-size:15px;letter-spacing:2.5px;border-radius:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-premium-btn,.home-premium-btn::before{animation:none}
 }
 
-.home-premium-btn {
-  padding: 13px 22px;
-  width: 100%;
-  max-width: 240px;
-  border: 1px solid var(--gold);
-  border-radius: 6px;
-  background: linear-gradient(120deg,#211a10,#111);
-  color: var(--gold2);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: all .35s ease;
-  box-shadow: 0 0 15px rgba(215,173,98,.08);
-}
-
-.home-premium-btn span:last-child {
-  margin-left: 8px;
-}
-
-.home-premium-btn:hover {
-  background: var(--gold);
-  color: #090909;
-  box-shadow: 0 0 25px rgba(215,173,98,.3);
-  transform: translateY(-3px);
-}
-
-.home-premium-btn:active {
-  transform: scale(.97);
-}
-  
 </style>
 
 <div id="backgroundStudio" role="dialog" aria-modal="true" aria-labelledby="bgStudioTitle">
