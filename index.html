@@ -1705,6 +1705,12 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
         <button type="submit" class="btn primary">Send Message</button>
       </form>
 
+<div class="home-premium-wrap">
+  <button class="home-premium-btn" id="homePremiumBtn" type="button">
+    <span>✦</span> PREMIUM FEATURES <span>↗</span>
+  </button>
+</div>
+      
       <div class="actions">
         <a class="btn primary" href="https://www.fiverr.com/tapasmandal00" target="_blank" rel="noopener">Fiverr</a>
         <a class="btn" href="https://www.instagram.com/_tapas_mandal_/" target="_blank" rel="noopener">Instagram</a>
@@ -2086,6 +2092,45 @@ body[data-theme="light"] #backgroundStudio{background:rgba(25,20,13,.94)}
 body[data-theme="light"] .bgstudio-shell{background:#fffdf8;color:#211b12}
 body[data-theme="light"] .bgstudio-upload{background:#f8f0e2}
 body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-color:#d8bd8d}
+
+/* HOMEPAGE PREMIUM FEATURES BUTTON */
+
+.home-premium-wrap {
+  margin-top: 28px;
+  margin-bottom: -18px;
+}
+
+.home-premium-btn {
+  padding: 13px 22px;
+  width: 100%;
+  max-width: 240px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: linear-gradient(120deg,#211a10,#111);
+  color: var(--gold2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all .35s ease;
+  box-shadow: 0 0 15px rgba(215,173,98,.08);
+}
+
+.home-premium-btn span:last-child {
+  margin-left: 8px;
+}
+
+.home-premium-btn:hover {
+  background: var(--gold);
+  color: #090909;
+  box-shadow: 0 0 25px rgba(215,173,98,.3);
+  transform: translateY(-3px);
+}
+
+.home-premium-btn:active {
+  transform: scale(.97);
+}
+  
 </style>
 
 <div id="backgroundStudio" role="dialog" aria-modal="true" aria-labelledby="bgStudioTitle">
@@ -2298,6 +2343,26 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
     result.style.backgroundColor=colorPicker.value;result.style.backgroundImage='none';
   });
 })();
+</script>
+
+<script>
+document.getElementById("homePremiumBtn")?.addEventListener("click", function(event) {
+  event.stopPropagation();
+
+  const menu = document.getElementById("premiumMenu");
+  const toggle = document.getElementById("menuToggle");
+  const submenu = document.getElementById("premiumFeatureSubmenu");
+  const featureToggle = document.getElementById("premiumFeatureToggle");
+
+  if (!menu || !toggle || !submenu || !featureToggle) return;
+
+  menu.classList.add("active");
+  toggle.classList.add("open");
+  toggle.setAttribute("aria-expanded", "true");
+
+  submenu.classList.add("open");
+  featureToggle.setAttribute("aria-expanded", "true");
+});
 </script>
 
 </body>
