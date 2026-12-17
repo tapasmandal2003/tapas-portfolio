@@ -2116,6 +2116,18 @@ setTimeout(()=>document.getElementById('loader')?.classList.add('hide'),5000);
 @keyframes rippleWave { to { transform:scale(4); opacity:0; } }
 body[data-theme="light"] .btn:hover, body[data-theme="light"] #contact form button:hover { box-shadow:0 12px 28px rgba(151,105,37,.2); }
 @media (prefers-reduced-motion:reduce) { .btn, #contact form button, .hero .btn.primary {animation:none!important;transition:none!important} }
+
+
+/* SLIM LUXURY HOMEPAGE BUTTON REFINEMENT */
+.hero .actions{gap:11px;margin-top:22px}
+.hero .actions .btn{min-height:48px;padding:11px 21px;border-radius:999px!important;font-size:13px;line-height:1.25;letter-spacing:.25px;font-weight:650;box-shadow:none}
+.hero .actions .btn.primary{box-shadow:0 3px 12px rgba(215,173,98,.12)}
+.hero .actions .btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(215,173,98,.18)}
+.home-premium-wrap{margin:22px 0 13px!important}
+.home-premium-btn{min-height:48px!important;height:48px;padding:10px 22px!important;border-radius:999px!important;font-size:13px!important;line-height:1.2;letter-spacing:.45px;gap:9px;box-shadow:0 3px 13px rgba(215,173,98,.14),inset 0 0 9px rgba(215,173,98,.045)!important}
+.home-premium-btn span:first-child{font-size:16px!important}
+.home-premium-btn:hover{transform:translateY(-2px);box-shadow:0 7px 19px rgba(215,173,98,.22)!important}
+@media(max-width:600px){.hero .actions{gap:10px;margin-top:19px}.hero .actions .btn{min-height:47px;padding:10px 19px;font-size:13px}.home-premium-wrap{margin:20px 0 12px!important}.home-premium-btn{min-height:47px!important;height:47px;padding:10px 20px!important;font-size:13px!important}}
 </style>
 <script>
 (function(){
