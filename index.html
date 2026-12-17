@@ -1862,17 +1862,19 @@ const menuToggle = document.getElementById("menuToggle");
 const premiumMenu = document.getElementById("premiumMenu");
 const premiumFeatureToggle = document.getElementById("premiumFeatureToggle");
 const premiumFeatureSubmenu = document.getElementById("premiumFeatureSubmenu");
-if (premiumFeatureToggle && premiumFeatureSubmenu) {
+if (premiumFeatureToggle) {
   premiumFeatureToggle.addEventListener("click", function(event) {
+    event.preventDefault();
     event.stopPropagation();
-    const open = premiumFeatureSubmenu.classList.toggle("open");
-    premiumFeatureToggle.setAttribute("aria-expanded", String(open));
+    if (window.openPremiumFeaturesPage) window.openPremiumFeaturesPage();
   });
 }
 function closeMenu() {
-  premiumMenu.classList.remove("active");
-  menuToggle.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
+  if (premiumMenu) premiumMenu.classList.remove("active");
+  if (menuToggle) {
+    menuToggle.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
   if (premiumFeatureSubmenu) premiumFeatureSubmenu.classList.remove("open");
   if (premiumFeatureToggle) premiumFeatureToggle.setAttribute("aria-expanded", "false");
 }
