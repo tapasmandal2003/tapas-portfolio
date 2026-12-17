@@ -1483,6 +1483,10 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
 .premium-feature-name{display:block;font-size:15px;font-weight:750;letter-spacing:.2px}
 .premium-feature-desc{display:block;margin-top:4px;font-size:11px;color:#aaa095;line-height:1.45}
 .premium-feature-arrow{font-size:19px;color:#f2d49a}
+
+.premium-feature-open-page{display:flex;width:100%;justify-content:space-between;align-items:center;padding:14px 15px;border:1px solid rgba(215,173,98,.42);border-radius:9px;background:#19140d;color:var(--gold2);font:inherit;text-align:left;cursor:pointer}
+.premium-feature-open-page:hover{background:var(--gold);color:#090909}
+.premium-feature-disabled{opacity:.62;cursor:default;filter:saturate(.65)}
 @keyframes premiumPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#premiumFeaturesPage.active{animation:none}.premium-feature-row{transition:none}}
 
@@ -1526,9 +1530,7 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
         <span>✦ &nbsp; Premium Features</span><span class="premium-feature-arrow">⌄</span>
       </button>
       <div class="premium-feature-submenu" id="premiumFeatureSubmenu">
-        <a href="ascii-vision.html">ASCII Vision <span>↗</span></a>
-        <a href="#background-studio" id="openBackgroundStudio">AI Background Studio <span>✦</span></a>
-        <div class="premium-coming-soon">More creative tools coming soon</div>
+        <button type="button" class="premium-feature-open-page" data-open-premium-page>Open Premium Features <span>↗</span></button>
       </div>
     </div>
     <a href="#contact">Contact</a>
@@ -1546,12 +1548,14 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
     </div>
     <p class="premium-page-sub">Explore creative tools designed to make your work easier. Choose a feature to get started.</p>
     <div class="premium-feature-list">
-      <a class="premium-feature-row" href="ascii-vision.html">
-        <span class="premium-feature-number">01</span><span class="premium-feature-copy"><span class="premium-feature-name">ASCII Vision</span><span class="premium-feature-desc">Turn your photo into creative ASCII artwork.</span></span><span class="premium-feature-arrow">↗</span>
+      <a class="premium-feature-row" href="#background-studio" data-open-background-studio>
+        <span class="premium-feature-number">01</span><span class="premium-feature-copy"><span class="premium-feature-name">AI Background Studio</span><span class="premium-feature-desc">Remove photo backgrounds and download transparent PNGs.</span></span><span class="premium-feature-arrow">→</span>
       </a>
-      <button class="premium-feature-row" id="premiumPageBackground" type="button">
-        <span class="premium-feature-number">02</span><span class="premium-feature-copy"><span class="premium-feature-name">AI Background Studio</span><span class="premium-feature-desc">Remove photo backgrounds and download transparent PNGs.</span></span><span class="premium-feature-arrow">→</span>
-      </button>
+      <a class="premium-feature-row" href="ascii-vision.html">
+        <span class="premium-feature-number">02</span><span class="premium-feature-copy"><span class="premium-feature-name">ASCII Vision</span><span class="premium-feature-desc">Turn your photo into creative ASCII artwork.</span></span><span class="premium-feature-arrow">↗</span>
+      </a>
+      <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">03</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">A new creative tool is on the way.</span></span><span class="premium-feature-arrow">✦</span></div>
+      <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">04</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">More premium features will be added soon.</span></span><span class="premium-feature-arrow">✦</span></div>
     </div>
   </div>
 </section>
@@ -2383,6 +2387,7 @@ body{padding-bottom:90px}
 
   function show(){ modal.classList.add('active'); document.body.style.overflow='hidden'; }
   function hide(){ modal.classList.remove('active'); document.body.style.overflow=''; }
+  window.openBackgroundStudio = show;
   openLink?.addEventListener('click', e => { e.preventDefault(); show(); });
   closeBtn.addEventListener('click', hide);
   modal.addEventListener('click', e => { if(e.target === modal) hide(); });
@@ -2528,31 +2533,43 @@ body{padding-bottom:90px}
 </script>
 
 <script>
-window.openPremiumFeaturesPage = function(){
+(function(){
   const page=document.getElementById('premiumFeaturesPage');
-  if(!page)return;
   const menu=document.getElementById('premiumMenu');
-  const toggle=document.getElementById('menuToggle');
-  if(menu)menu.classList.remove('active');
-  if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-  page.classList.add('active');
-  page.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-};
-function closePremiumFeaturesPage(){
-  const page=document.getElementById('premiumFeaturesPage');
-  if(!page)return;
-  page.classList.remove('active');
-  page.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';
-}
-document.getElementById('homePremiumBtn')?.addEventListener('click',window.openPremiumFeaturesPage);
-document.getElementById('premiumPageBack')?.addEventListener('click',closePremiumFeaturesPage);
-document.getElementById('premiumPageBackground')?.addEventListener('click',()=>{
-  closePremiumFeaturesPage();
-  document.getElementById('openBackgroundStudio')?.click();
-});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closePremiumFeaturesPage();});
+  const menuToggle=document.getElementById('menuToggle');
+  function closeMenu(){
+    menu?.classList.remove('active');
+    menuToggle?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded','false');
+    document.getElementById('premiumFeatureSubmenu')?.classList.remove('open');
+    document.getElementById('premiumFeatureToggle')?.setAttribute('aria-expanded','false');
+  }
+  window.openPremiumFeaturesPage=function(){
+    if(!page)return;
+    closeMenu();
+    page.classList.add('active');
+    page.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  };
+  function closePremiumFeaturesPage(){
+    if(!page)return;
+    page.classList.remove('active');
+    page.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  // One reliable click route for every Premium Features entry point.
+  document.addEventListener('click',function(event){
+    const premium=event.target.closest('#homePremiumBtn,#premiumFeatureToggle,[data-dock="premium"],[data-open-premium-page]');
+    if(premium){event.preventDefault();event.stopImmediatePropagation();window.openPremiumFeaturesPage();return;}
+    if(event.target.closest('#premiumPageBack')){event.preventDefault();closePremiumFeaturesPage();return;}
+    if(event.target.closest('[data-open-background-studio],#premiumPageBackground')){
+      event.preventDefault();closePremiumFeaturesPage();
+      if(window.openBackgroundStudio)window.openBackgroundStudio();
+      return;
+    }
+  },true);
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&page?.classList.contains('active'))closePremiumFeaturesPage();});
+})();
 </script>
 
 </body>
