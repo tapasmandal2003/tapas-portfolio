@@ -2612,5 +2612,41 @@ body{padding-bottom:90px}
 })();
 </script>
 
+
+
+/* USER REQUEST: PILL-SHAPED HOMEPAGE BUTTONS + NO SHINE ON GLASS DOCK */
+.hero .actions .btn,
+.home-premium-btn {
+  border-radius: 999px !important;
+}
+.home-premium-wrap {
+  width: 100%;
+}
+.home-premium-btn {
+  min-height: 56px;
+  padding: 15px 28px;
+}
+.hero .actions .btn {
+  min-height: 56px;
+  padding: 15px 28px;
+}
+@media (max-width: 600px) {
+  .home-premium-btn,
+  .hero .actions .btn {
+    min-height: 56px;
+    border-radius: 999px !important;
+  }
+}
+/* The bottom glass navigation dock should stay clean: no moving shine streaks. */
+.floating-nav-dock .dock-item {
+  overflow: visible !important;
+  isolation: auto !important;
+}
+.floating-nav-dock .dock-item::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
 </body>
 </html>
