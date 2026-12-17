@@ -1752,6 +1752,63 @@ window.addEventListener("load", function() {
 
   
 <button id="backToTop" aria-label="Back to top">↑</button>
+
+<nav class="floating-nav-dock" aria-label="Quick navigation">
+  <a class="dock-item active" href="#home" data-dock="home" aria-label="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="dock-item" href="#work" data-dock="work" aria-label="My Work">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5M7 14h4m-4 3h8"/></svg>
+    <span>My Work</span>
+  </a>
+  <button class="dock-item dock-premium" type="button" data-dock="premium" aria-label="Premium Features">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>
+    <span>Premium</span>
+  </button>
+  <a class="dock-item" href="#contact" data-dock="contact" aria-label="Contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+    <span>Contact</span>
+  </a>
+  <button class="dock-item" type="button" data-dock="top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg>
+    <span>Top</span>
+  </button>
+</nav>
+<script>
+(function(){
+ const dock=document.querySelector('.floating-nav-dock');
+ if(!dock)return;
+ const items=[...dock.querySelectorAll('.dock-item')];
+ const premium=dock.querySelector('[data-dock="premium"]');
+ premium?.addEventListener('click',()=>{
+   const homePremium=document.getElementById('homePremiumBtn');
+   if(homePremium){homePremium.click();return;}
+   const menu=document.getElementById('premiumMenu');
+   const toggle=document.getElementById('menuToggle');
+   const submenu=document.getElementById('premiumFeatureSubmenu');
+   const featureToggle=document.getElementById('premiumFeatureToggle');
+   if(menu&&toggle){menu.classList.add('active');toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
+   if(submenu&&featureToggle){submenu.classList.add('open');featureToggle.setAttribute('aria-expanded','true');}
+ });
+ dock.querySelector('[data-dock="top"]')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ const setActive=name=>items.forEach(item=>item.classList.toggle('active',item.dataset.dock===name));
+ items.filter(item=>item.tagName==='A').forEach(item=>item.addEventListener('click',()=>setActive(item.dataset.dock)));
+ const sections=[['home',document.getElementById('home')],['work',document.getElementById('work')],['contact',document.getElementById('contact')]].filter(x=>x[1]);
+ let ticking=false;
+ window.addEventListener('scroll',()=>{
+   if(ticking)return;ticking=true;
+   requestAnimationFrame(()=>{
+     const y=window.scrollY+window.innerHeight*.38;
+     let current='home';
+     sections.forEach(([name,el])=>{if(el.offsetTop<=y)current=name;});
+     if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)current='contact';
+     setActive(current);ticking=false;
+   });
+ },{passive:true});
+})();
+</script>
+
 <script>
 const backToTop = document.getElementById("backToTop");
 
@@ -2184,6 +2241,45 @@ body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-colo
 @media(prefers-reduced-motion:reduce){
   .home-premium-btn,.home-premium-btn::before{animation:none}
 }
+
+
+
+/* FLOATING GLASS NAVIGATION DOCK */
+.floating-nav-dock{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+  width:min(94%,520px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:center;gap:5px;padding:9px 10px;
+  background:rgba(20,19,29,.76);border:1px solid rgba(215,173,98,.28);
+  border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 8px 30px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.10);
+  z-index:2000;
+}
+.floating-nav-dock a,.floating-nav-dock button{
+  min-width:0;min-height:52px;padding:6px 2px;border:1px solid transparent;border-radius:17px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:transparent;color:#c9c5d4;text-decoration:none;font-family:inherit;font-size:10px;font-weight:500;line-height:1.1;
+  cursor:pointer;transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.floating-nav-dock svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.floating-nav-dock .dock-item.active,.floating-nav-dock .dock-item:focus-visible{
+  color:#f2d59b;background:linear-gradient(135deg,rgba(215,173,98,.23),rgba(135,112,190,.18));
+  border-color:rgba(215,173,98,.72);box-shadow:0 0 16px rgba(215,173,98,.25),inset 0 0 12px rgba(215,173,98,.08);
+}
+.floating-nav-dock .dock-item:active{transform:scale(.94)}
+.floating-nav-dock .dock-premium{color:#f2d59b}
+body{padding-bottom:90px}
+/* The dock replaces the separate back-to-top control; keep Instagram above it. */
+#backToTop{display:none!important}
+.floating-instagram{bottom:100px!important}
+@media(max-width:420px){
+ .floating-nav-dock{width:calc(100% - 28px);bottom:12px;padding:7px 7px;border-radius:21px;gap:2px}
+ .floating-nav-dock a,.floating-nav-dock button{min-height:49px;font-size:9px;border-radius:15px}
+ .floating-nav-dock svg{width:18px;height:18px}
+ .floating-instagram{bottom:88px!important;right:16px!important}
+ body{padding-bottom:82px}
+}
+@media(prefers-reduced-motion:reduce){.floating-nav-dock *{transition:none!important}}
 
 </style>
 
