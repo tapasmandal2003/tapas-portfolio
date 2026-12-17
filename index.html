@@ -1527,10 +1527,10 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
     <a href="#work">Portfolio</a>
     <div class="premium-feature-group">
       <button class="premium-feature-trigger" id="premiumFeatureToggle" type="button" aria-expanded="false">
-        <span>✦ &nbsp; Premium Features</span><span class="premium-feature-arrow">⌄</span>
+        <span>✦ &nbsp; Premium Features</span>
       </button>
       <div class="premium-feature-submenu" id="premiumFeatureSubmenu">
-        <button type="button" class="premium-feature-open-page" data-open-premium-page>Open Premium Features <span>↗</span></button>
+        <button type="button" class="premium-feature-open-page" data-open-premium-page>Open Premium Features</button>
       </div>
     </div>
     <a href="#contact">Contact</a>
@@ -1549,10 +1549,10 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
     <p class="premium-page-sub">Explore creative tools designed to make your work easier. Choose a feature to get started.</p>
     <div class="premium-feature-list">
       <a class="premium-feature-row" href="#background-studio" data-open-background-studio>
-        <span class="premium-feature-number">01</span><span class="premium-feature-copy"><span class="premium-feature-name">AI Background Studio</span><span class="premium-feature-desc">Remove photo backgrounds and download transparent PNGs.</span></span><span class="premium-feature-arrow">→</span>
+        <span class="premium-feature-number">01</span><span class="premium-feature-copy"><span class="premium-feature-name">AI Background Studio</span><span class="premium-feature-desc">Remove photo backgrounds and download transparent PNGs.</span></span>
       </a>
       <a class="premium-feature-row" href="ascii-vision.html">
-        <span class="premium-feature-number">02</span><span class="premium-feature-copy"><span class="premium-feature-name">ASCII Vision</span><span class="premium-feature-desc">Turn your photo into creative ASCII artwork.</span></span><span class="premium-feature-arrow">↗</span>
+        <span class="premium-feature-number">02</span><span class="premium-feature-copy"><span class="premium-feature-name">ASCII Vision</span><span class="premium-feature-desc">Turn your photo into creative ASCII artwork.</span></span>
       </a>
       <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">03</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">A new creative tool is on the way.</span></span><span class="premium-feature-arrow">✦</span></div>
       <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">04</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">More premium features will be added soon.</span></span><span class="premium-feature-arrow">✦</span></div>
@@ -1577,7 +1577,7 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
     
 <div class="home-premium-wrap">
   <button class="home-premium-btn" id="homePremiumBtn" type="button">
-    <span>✦</span> PREMIUM FEATURES <span>↗</span>
+    <span>✦</span> PREMIUM FEATURES
   </button>
 </div>
 
@@ -2188,6 +2188,46 @@ body[data-theme="light"] .bgstudio-shell{background:#fffdf8;color:#211b12}
 body[data-theme="light"] .bgstudio-upload{background:#f8f0e2}
 body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-color:#d8bd8d}
 
+
+
+/* UNIVERSAL PREMIUM SHINE EFFECT */
+.hero .actions .btn,
+.premium-feature-trigger,
+.premium-feature-row,
+.premium-feature-open-page,
+.dock-item {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.hero .actions .btn::after,
+.premium-feature-trigger::after,
+.premium-feature-row::after,
+.premium-feature-open-page::after,
+.dock-item::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-65%;
+  left:-85%;
+  width:42%;
+  height:230%;
+  pointer-events:none;
+  transform:rotate(23deg);
+  background:linear-gradient(90deg,transparent,rgba(255,245,220,.24),transparent);
+  animation:universalButtonShine 5s ease-in-out infinite;
+}
+.hero .actions .btn > *,
+.premium-feature-trigger > *,
+.premium-feature-row > *,
+.premium-feature-open-page > *,
+.dock-item > * {position:relative;z-index:1}
+@keyframes universalButtonShine{0%,25%{left:-85%}70%,100%{left:145%}}
+@media(prefers-reduced-motion:reduce){
+ .hero .actions .btn::after,.premium-feature-trigger::after,.premium-feature-row::after,.premium-feature-open-page::after,.dock-item::after{animation:none}
+}
+/* Decorative navigation arrows removed as requested */
+.premium-feature-arrow{display:none!important}
 
 /* PREMIUM FEATURES - MATCH HOME ACTION BUTTONS, KEEP GOLD GLOW */
 .home-premium-wrap{
