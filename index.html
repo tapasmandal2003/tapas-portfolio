@@ -2411,6 +2411,35 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape'&&pag
 </body>
 </html>
   
+
+/* HERO CTA WIDTH REFINEMENT: keep the same text size, fit button width to label */
+@media (max-width: 700px) {
+  .hero .actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .hero .actions .btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding: 10px 22px !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero .actions .btn.primary {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
 </style>
 
 <div id="backgroundStudio" role="dialog" aria-modal="true" aria-labelledby="bgStudioTitle">
