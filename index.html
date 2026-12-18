@@ -2414,29 +2414,20 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape'&&pag
 
 /* HERO CTA REFINEMENT: compact height and text-fit width; keep text size */
 @media (max-width: 700px) {
-  .hero .actions {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 10px !important;
-  }
-
   .hero .actions .btn {
-    flex: 0 0 auto !important;
+    height: 34px !important;
+    min-height: 34px !important;
     width: auto !important;
     min-width: 0 !important;
-    min-height: 30px !important;
-    height: 30px !important;
-    padding: 6px 18px !important;
-    font-size: 13px !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
+    padding: 0 18px !important;
+    border-radius: 999px !important;
     box-sizing: border-box !important;
-  }
-
-  .hero .actions .btn.primary {
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    font-size: 13px !important;
   }
 }
 
