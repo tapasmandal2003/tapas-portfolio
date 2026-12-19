@@ -1490,6 +1490,37 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
 @keyframes premiumPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#premiumFeaturesPage.active{animation:none}.premium-feature-row{transition:none}}
 
+
+/* FILE SHARING HUB — PREMIUM BLACK & GOLD */
+#fileSharingHub{display:none;position:fixed;inset:0;z-index:210000;overflow-y:auto;background:radial-gradient(circle at 50% 0%,rgba(215,173,98,.13),transparent 38%),#090909;color:#f5f1e9;padding:22px 14px 100px}
+#fileSharingHub.active{display:block;animation:premiumPageIn .28s ease both}
+.filehub-shell{width:min(680px,100%);margin:0 auto}
+.filehub-top{display:flex;align-items:center;gap:13px;margin:8px 0 24px}
+.filehub-back{width:43px;height:43px;border:1px solid rgba(215,173,98,.55);border-radius:12px;background:#17130d;color:#f2d49a;font-size:24px;cursor:pointer;flex:none}
+.filehub-title{font-size:clamp(24px,6vw,34px);color:#f2d49a;line-height:1.2}
+.filehub-sub{color:#aaa095;font-size:13px;line-height:1.65;margin:0 0 22px}
+.filehub-card{padding:20px;border:1px solid rgba(215,173,98,.42);border-radius:15px;background:linear-gradient(145deg,rgba(215,173,98,.09),rgba(18,18,18,.97));box-shadow:0 12px 35px rgba(0,0,0,.28)}
+.filehub-pick{display:block;padding:24px 14px;border:1px dashed rgba(215,173,98,.7);border-radius:12px;text-align:center;background:#100e0a;color:#f2d49a;cursor:pointer}
+.filehub-pick input{display:none}
+.filehub-pick small{display:block;color:#aaa095;margin-top:7px;font-size:11px}
+.filehub-file-name{color:#d9c8a6;font-size:12px;overflow-wrap:anywhere;margin-top:12px;min-height:18px}
+.filehub-label{display:block;color:#d9c8a6;font-size:12px;margin:18px 0 7px}
+.filehub-select{width:100%;padding:12px;background:#090909;color:#f2d49a;border:1px solid rgba(215,173,98,.45);border-radius:8px;font:inherit}
+.filehub-btn{width:100%;margin-top:17px;padding:14px 16px;border:1px solid #e2b96d;border-radius:9px;background:linear-gradient(120deg,#f0cf8a,#b9873e,#e5bd72);color:#171008;font-weight:800;font-size:14px;cursor:pointer}
+.filehub-btn:disabled{opacity:.5;cursor:not-allowed}
+.filehub-status{min-height:22px;color:#f2d49a;font-size:12px;line-height:1.6;margin-top:14px;overflow-wrap:anywhere}
+.filehub-result{display:none;margin-top:17px;padding:15px;border:1px solid rgba(215,173,98,.4);border-radius:11px;background:#0b0b0b}
+.filehub-result.active{display:block}
+.filehub-link{display:block;color:#f2d49a;font-size:12px;line-height:1.6;overflow-wrap:anywhere;padding:10px;background:#17130d;border-radius:7px;margin:9px 0}
+.filehub-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.filehub-secondary{padding:11px 8px;border:1px solid rgba(215,173,98,.5);border-radius:8px;background:#17130d;color:#f2d49a;font-weight:700;cursor:pointer}
+.filehub-note{color:#8f877b;font-size:10px;line-height:1.6;margin-top:17px}
+@media(max-width:480px){.filehub-card{padding:15px}.filehub-actions{grid-template-columns:1fr 1fr}}
+body[data-theme="light"] #fileSharingHub{background:radial-gradient(circle at 50% 0%,rgba(168,120,37,.13),transparent 38%),#f6f2e9;color:#211b12}
+body[data-theme="light"] .filehub-card{background:#fffdf8}
+body[data-theme="light"] .filehub-pick,body[data-theme="light"] .filehub-result{background:#f8f0e2}
+body[data-theme="light"] .filehub-select{background:#fff;color:#211b12}
+
 </style>
 </head>
 <body>
@@ -1554,7 +1585,9 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
       <a class="premium-feature-row" href="ascii-vision.html">
         <span class="premium-feature-number">02</span><span class="premium-feature-copy"><span class="premium-feature-name">ASCII Vision</span><span class="premium-feature-desc">Turn your photo into creative ASCII artwork.</span></span>
       </a>
-      <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">03</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">A new creative tool is on the way.</span></span><span class="premium-feature-arrow">✦</span></div>
+      <button class="premium-feature-row" type="button" data-open-file-hub>
+        <span class="premium-feature-number">03</span><span class="premium-feature-copy"><span class="premium-feature-name">File Sharing Hub</span><span class="premium-feature-desc">Upload files up to 50 MB and share a secure, time-limited link.</span></span><span class="premium-feature-arrow">✦</span>
+      </button>
       <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">04</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">More premium features will be added soon.</span></span><span class="premium-feature-arrow">✦</span></div>
     </div>
   </div>
@@ -2663,6 +2696,150 @@ body{padding-bottom:90px}
     }
   },true);
   document.addEventListener('keydown',function(event){if(event.key==='Escape'&&page?.classList.contains('active'))closePremiumFeaturesPage();});
+})();
+</script>
+
+
+
+<!-- FILE SHARING HUB PAGE -->
+<section id="fileSharingHub" aria-label="File Sharing Hub" aria-hidden="true">
+  <div class="filehub-shell">
+    <div class="filehub-top">
+      <button class="filehub-back" id="fileHubBack" type="button" aria-label="Back">←</button>
+      <h2 class="filehub-title">✦ File Sharing Hub</h2>
+    </div>
+    <p class="filehub-sub">Share files securely with a unique link. Choose how long the link should remain active.</p>
+    <div class="filehub-card">
+      <label class="filehub-pick" for="fileHubInput">
+        <strong>＋ Choose a file</strong>
+        <small>Any file type · Maximum size 50 MB</small>
+        <input id="fileHubInput" type="file">
+      </label>
+      <div class="filehub-file-name" id="fileHubFileName">No file selected</div>
+      <label class="filehub-label" for="fileHubExpiry">Link expiry</label>
+      <select class="filehub-select" id="fileHubExpiry">
+        <option value="1">24 hours</option>
+        <option value="7" selected>7 days</option>
+        <option value="30">30 days</option>
+      </select>
+      <button class="filehub-btn" id="fileHubUpload" type="button">✦ Upload & Create Share Link</button>
+      <div class="filehub-status" id="fileHubStatus" role="status" aria-live="polite">Choose a file to get started.</div>
+      <div class="filehub-result" id="fileHubResult">
+        <strong style="color:#f2d49a">Your share link is ready</strong>
+        <a class="filehub-link" id="fileHubLink" href="#" target="_blank" rel="noopener"></a>
+        <div class="filehub-actions">
+          <button class="filehub-secondary" id="fileHubCopy" type="button">Copy Link</button>
+          <button class="filehub-secondary" id="fileHubWhatsApp" type="button">Share on WhatsApp</button>
+        </div>
+      </div>
+      <p class="filehub-note">Files are stored in a private storage bucket. The link expires after the selected period. Do not share confidential or highly sensitive files through a public link.</p>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+(() => {
+  // Add your Supabase Project URL and Publishable key here before publishing.
+  // Never put a Supabase Secret / service_role key in this website.
+  const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_PROJECT_URL_HERE';
+  const SUPABASE_PUBLISHABLE_KEY = 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
+  const FUNCTION_URL = SUPABASE_URL.replace(/\/$/, '') + '/functions/v1/file-sharing';
+  const page = document.getElementById('fileSharingHub');
+  const input = document.getElementById('fileHubInput');
+  const fileName = document.getElementById('fileHubFileName');
+  const uploadBtn = document.getElementById('fileHubUpload');
+  const status = document.getElementById('fileHubStatus');
+  const result = document.getElementById('fileHubResult');
+  const linkEl = document.getElementById('fileHubLink');
+  let shareUrl = '';
+
+  function configured(){
+    return SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('PASTE_') &&
+      SUPABASE_PUBLISHABLE_KEY &&
+      !SUPABASE_PUBLISHABLE_KEY.includes('PASTE_');
+  }
+  async function callFunction(payload){
+    const response = await fetch(FUNCTION_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},
+      body:JSON.stringify(payload)
+    });
+    const data = await response.json().catch(()=>({error:'Invalid server response'}));
+    if(!response.ok) throw new Error(data.error || 'Server request failed ('+response.status+')');
+    return data;
+  }
+  function openPage(){
+    page.classList.add('active');page.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    document.getElementById('premiumFeaturesPage')?.classList.remove('active');
+  }
+  function closePage(){
+    page.classList.remove('active');page.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-open-file-hub]')){e.preventDefault();e.stopImmediatePropagation();openPage();}
+    if(e.target.closest('#fileHubBack')){e.preventDefault();closePage();}
+  },true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('active'))closePage();});
+
+  input.addEventListener('change',()=>{
+    const file=input.files?.[0];
+    fileName.textContent=file?file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB':'No file selected';
+    status.textContent='';result.classList.remove('active');
+  });
+
+  uploadBtn.addEventListener('click',async()=>{
+    const file=input.files?.[0];
+    if(!file){status.textContent='Pehle koi file choose karo.';return;}
+    if(file.size<=0||file.size>50*1024*1024){status.textContent='File 50 MB se chhoti honi chahiye.';return;}
+    if(!configured()){status.textContent='Setup pending: is page ke code mein Supabase Project URL aur Publishable key add karni hai.';return;}
+    uploadBtn.disabled=true;result.classList.remove('active');
+    try{
+      status.textContent='Step 1/3: Secure upload link ban raha hai…';
+      const prepared=await callFunction({action:'prepare',fileName:file.name,fileSize:file.size,mimeType:file.type||'application/octet-stream',expiryDays:Number(document.getElementById('fileHubExpiry').value)});
+      status.textContent='Step 2/3: File upload ho rahi hai…';
+      const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+      const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+      const {error:uploadError}=await supabase.storage.from('shared-files').uploadToSignedUrl(prepared.uploadPath,prepared.uploadToken,file,{contentType:file.type||'application/octet-stream'});
+      if(uploadError)throw uploadError;
+      status.textContent='Step 3/3: Upload verify ho raha hai…';
+      await callFunction({action:'complete',shareToken:prepared.shareToken});
+      shareUrl=location.origin+location.pathname+'?share='+encodeURIComponent(prepared.shareToken);
+      linkEl.href=shareUrl;linkEl.textContent=shareUrl;
+      result.classList.add('active');
+      status.textContent='Upload complete! Ab tum link copy ya WhatsApp par share kar sakte ho.';
+    }catch(error){
+      console.error('File Sharing Hub:',error);
+      status.textContent='Upload nahi ho paya: '+(error.message||'Please dobara try karo.');
+    }finally{uploadBtn.disabled=false;}
+  });
+  document.getElementById('fileHubCopy').addEventListener('click',async()=>{
+    if(!shareUrl)return;
+    try{await navigator.clipboard.writeText(shareUrl);status.textContent='Share link copy ho gaya!';}
+    catch(e){status.textContent='Link ko press karke manually copy kar lo: '+shareUrl;}
+  });
+  document.getElementById('fileHubWhatsApp').addEventListener('click',()=>{
+    if(!shareUrl)return;
+    const text='Here is the file I shared with you: '+shareUrl;
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+  });
+
+  // If someone opens a shared link, ask the Edge Function for a short-lived download URL.
+  const params=new URLSearchParams(location.search);
+  const incomingToken=params.get('share');
+  if(incomingToken){
+    document.body.style.overflow='hidden';openPage();
+    status.textContent='Shared file mil rahi hai…';
+    uploadBtn.style.display='none';input.closest('.filehub-pick').style.display='none';
+    document.getElementById('fileHubExpiry').closest('.filehub-label').style.display='none';
+    document.getElementById('fileHubExpiry').style.display='none';
+    fileName.textContent='Shared download';
+    callFunction({action:'download',shareToken:incomingToken})
+      .then(data=>{status.textContent='Download shuru ho raha hai…';location.href=data.downloadUrl;})
+      .catch(error=>{status.textContent=error.message||'Ye link invalid ya expire ho chuka hai.';});
+  }
 })();
 </script>
 
