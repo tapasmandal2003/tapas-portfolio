@@ -1237,72 +1237,55 @@ body {
 
 
 }
-    /* ABOUT SECTION PHOTO */
+    /* ABOUT SECTION: content first, profile photo below the profile buttons */
 .about-layout {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  align-items: center;
-  gap: 35px;
+  display: block;
+  max-width: 900px;
+}
+
+.about-content {
+  width: 100%;
 }
 
 .about-photo {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-width: 0;
+  width: 100%;
+  margin: 34px auto 0;
 }
 
 .about-photo img {
   display: block;
-  width: 140%;
-  max-width: 550px;
+  width: min(78%, 360px);
+  max-width: 360px;
   height: auto;
   object-fit: contain;
   border: none;
+  border-radius: 18px;
   background: transparent;
-  box-shadow: none;
-}
-
-/* MOBILE ONLY */
-@media (max-width: 480px) {
-  .about-layout {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 12px;
-  }
-
-  .about-photo img {
-  width: 220%;
-  max-width: 480px;
-  height: auto;
-  object-fit: contain;
-  transform: scale(1.35);
-}
-
-  .about-content h2 {
-    font-size: 24px;
-    line-height: 1.2;
-  }
-
-  .about-content p {
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
-  .about-layout .section-head {
-    margin-bottom: 12px;
-  }
-}
-    /* ABOUT PHOTO SLIDE ANIMATION */
-.about-photo img {
+  box-shadow: 0 14px 40px rgba(0,0,0,.28);
   opacity: 0;
-  transform: translateX(-120px);
-  transition: opacity 1.2s ease, transform 1.2s ease;
+  transform: translateY(24px);
+  transition: opacity 1s ease, transform 1s ease;
 }
 
 .about-photo img.show-photo {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
 }
+
+@media (max-width: 600px) {
+  .about-content h2 { font-size: 24px; line-height: 1.2; }
+  .about-content p { font-size: 15px; line-height: 1.7; }
+  .about-layout .section-head { margin-bottom: 12px; }
+  .about-photo { margin-top: 28px; }
+  .about-photo img { width: min(82%, 320px); max-width: 320px; }
+  #about .about-content .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  #about .about-content .actions .btn { flex: 1 1 180px; text-align: center; border-radius: 50px; }
+}
+    #about .about-content .actions .btn { border-radius: 50px; }
+
     .hero .actions {
   position: relative;
   z-index: 20;
@@ -1690,10 +1673,6 @@ body[data-theme="light"] .filehub-select{background:#fff;color:#211b12}
   <section id="about" class="reveal">
   <div class="wrap about about-layout">
 
-    <div class="about-photo">
-      <img src="tapas-profile.jpg" alt="Portrait of Tapas Mandal, freelance graphic designer" loading="lazy">
-    </div>
-
     <div class="about-content">
       <div class="section-head">
         <div class="eyebrow">A little about me</div>
@@ -1704,9 +1683,13 @@ body[data-theme="light"] .filehub-select{background:#fff;color:#211b12}
       <p>My work includes logo concepts, brand visuals, social media creatives, promotional advertisements, banners, business cards and book covers. I use Canva and other creative tools in my workflow, with a focus on thoughtful layouts, clear communication and polished results.</p>
       <p>Explore my work through my portfolio, Fiverr and Instagram profiles, or contact me to discuss a design project.</p>
       <div class="actions" style="margin-top:22px">
-        <a class="btn" href="https://www.fiverr.com/tapasmandal00" target="_blank" rel="noopener noreferrer">View Fiverr Profile</a>
+        <a class="btn primary" href="https://www.fiverr.com/tapasmandal00" target="_blank" rel="noopener noreferrer">View Fiverr Profile</a>
         <a class="btn" href="https://www.instagram.com/_tapas_mandal_/" target="_blank" rel="noopener noreferrer">View Instagram</a>
       </div>
+    </div>
+
+    <div class="about-photo">
+      <img src="tapas-profile.jpg" alt="Portrait of Tapas Mandal, freelance graphic designer" loading="lazy">
     </div>
 
   </div>
