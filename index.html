@@ -2763,7 +2763,7 @@ body{padding-bottom:90px}
       <button class="qr-primary" id="qrGenerate" type="button">Generate QR Code</button>
       <div class="qr-status" id="qrStatus" role="status"></div>
     </div>
-    <div class="qr-card"><span class="qr-label">QR Preview</span><div class="qr-preview" id="qrPreview"><span style="color:#777;font-size:13px">Your QR code will appear here</span></div><button class="qr-secondary" id="qrDownload" type="button" disabled>Download PNG</button><p class="qr-note">Har QR code ke center mein tumhara website logo automatically add hoga. Static QR information fixed hoti hai aur expire nahi hoti. Logo ke saath reliable scanning ke liye high error correction enabled hai.</p></div>
+    <div class="qr-card"><span class="qr-label">QR Preview</span><div class="qr-preview" id="qrPreview"><span style="color:#777;font-size:13px">Your QR code will appear here</span></div><button class="qr-secondary" id="qrDownload" type="button" disabled>Download PNG</button><p class="qr-note">Har QR code ke center mein tumhara website logo automatically add hoga. QR ke around white scanning border bhi rahega. Static QR information fixed hoti hai aur expire nahi hoti.</p></div>
   </div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -2773,32 +2773,34 @@ body{padding-bottom:90px}
  let generated=false;
  const hints={url:'Enter the complete website link, including https://',text:'Enter any text you want to share.',whatsapp:'Enter phone number with country code, e.g. 919876543210.',phone:'Enter phone number with country code.',email:'Enter an email address.',wifi:'Enter Wi-Fi name and password separated by | (Example: MyWiFi|mypassword).',upi:'Enter your UPI ID (Example: name@bank).'};
  type.addEventListener('change',()=>{help.textContent=hints[type.value];input.placeholder=type.value==='wifi'?'WiFiName|Password':type.value==='upi'?'name@bank':type.value==='url'?'https://example.com':'Enter details here';});
- function payload(){const v=input.value.trim();if(!v)throw new Error('Pehle details enter karo.');switch(type.value){case'url':if(!/^https?:\/\//i.test(v))throw new Error('Website link https:// se shuru hona chahiye.');return v;case'whatsapp':{const n=v.replace(/[^0-9]/g,'');if(n.length<8)throw new Error('WhatsApp number country code ke saath enter karo.');return 'https://wa.me/'+n;}case'phone':return 'tel:'+v.replace(/\s+/g,'');case'email':return 'mailto:'+v;case'wifi':{const parts=v.split('|');if(!parts[0]||parts.length<2)throw new Error('Wi-Fi format: NetworkName|Password');return 'WIFI:T:WPA;S:'+parts[0].replace(/[\;,:"]/g,'\$&')+';P:'+parts.slice(1).join('|').replace(/[\;,:"]/g,'\$&')+';;';}case'upi':return 'upi://pay?pa='+encodeURIComponent(v)+'&cu=INR';default:return v;}}
+ function payload(){const v=input.value.trim();if(!v)throw new Error('Pehle details enter karo.');switch(type.value){case'url':{let parsed;try{parsed=new URL(v);}catch(_){throw new Error('Valid website link enter karo, jaise https://example.com');}if(!['http:','https:'].includes(parsed.protocol))throw new Error('Website link https:// se shuru hona chahiye.');return parsed.href;}case'whatsapp':{const n=v.replace(/[^0-9]/g,'');if(n.length<8)throw new Error('WhatsApp number country code ke saath enter karo.');return 'https://wa.me/'+n;}case'phone':return 'tel:'+v.replace(/\s+/g,'');case'email':return 'mailto:'+v;case'wifi':{const parts=v.split('|');if(!parts[0]||parts.length<2)throw new Error('Wi-Fi format: NetworkName|Password');return 'WIFI:T:WPA;S:'+parts[0].replace(/[\;,:"]/g,'\$&')+';P:'+parts.slice(1).join('|').replace(/[\;,:"]/g,'\$&')+';;';}case'upi':return 'upi://pay?pa='+encodeURIComponent(v)+'&cu=INR';default:return v;}}
  function addBrandLogo(){
-   const canvas=preview.querySelector('canvas');
-   if(!canvas)throw new Error('QR canvas ready nahi hua. Dobara try karo.');
-   const ctx=canvas.getContext('2d');
+   const sourceCanvas=preview.querySelector('canvas');
+   if(!sourceCanvas)throw new Error('QR canvas ready nahi hua. Dobara try karo.');
+   // Add a proper four-module quiet zone around the QR. This is important for phone scanners.
+   const margin=30, output=document.createElement('canvas');
+   output.width=sourceCanvas.width+margin*2; output.height=sourceCanvas.height+margin*2;
+   const ctx=output.getContext('2d');
+   ctx.fillStyle=document.getElementById('qrBackground').value || '#ffffff';
+   ctx.fillRect(0,0,output.width,output.height);
+   ctx.drawImage(sourceCanvas,margin,margin);
    const logo=new Image();
    logo.onload=()=>{
-     const size=48, x=(canvas.width-size)/2, y=(canvas.height-size)/2;
-     ctx.save();
-     ctx.fillStyle='#ffffff';
-     ctx.beginPath();
-     if(ctx.roundRect)ctx.roundRect(x-5,y-5,size+10,size+10,9);else ctx.rect(x-5,y-5,size+10,size+10);
+     const size=38, x=(output.width-size)/2, y=(output.height-size)/2;
+     ctx.save(); ctx.fillStyle='#ffffff'; ctx.beginPath();
+     if(ctx.roundRect)ctx.roundRect(x-5,y-5,size+10,size+10,8);else ctx.rect(x-5,y-5,size+10,size+10);
      ctx.fill();
-     const ratio=Math.min(size/logo.width,size/logo.height);
-     const w=logo.width*ratio,h=logo.height*ratio;
-     ctx.drawImage(logo,x+(size-w)/2,y+(size-h)/2,w,h);
-     ctx.restore();
-     const previewImg=preview.querySelector('img');
-     if(previewImg)previewImg.src=canvas.toDataURL('image/png');
-     generated=true;download.disabled=false;
-     status.textContent='QR code ready! Tumhara logo har QR ke center mein add ho gaya hai.';
+     const ratio=Math.min(size/logo.width,size/logo.height), w=logo.width*ratio, h=logo.height*ratio;
+     ctx.drawImage(logo,x+(size-w)/2,y+(size-h)/2,w,h); ctx.restore();
+     preview.innerHTML=''; output.style.width='100%'; output.style.maxWidth='276px'; output.style.height='auto';
+     output.setAttribute('aria-label','QR code with Tapas Mandal logo'); preview.appendChild(output);
+     generated=true; download.disabled=false;
+     status.textContent='QR code ready! Logo add ho gaya hai. White border scanning ko reliable banata hai.';
    };
    logo.onerror=()=>{generated=false;download.disabled=true;status.textContent='Logo load nahi hua. Website ke root folder mein logo.png.png file check karo.';};
-   logo.src='logo.png.png';
+   logo.src=new URL('logo.png.png',location.href).href;
  }
- document.getElementById('qrGenerate').addEventListener('click',()=>{try{if(!window.QRCode)throw new Error('QR library load nahi hui. Internet connection check karo.');const data=payload();preview.innerHTML='';generated=false;download.disabled=true;new QRCode(preview,{text:data,width:220,height:220,colorDark:document.getElementById('qrForeground').value,colorLight:document.getElementById('qrBackground').value,correctLevel:QRCode.CorrectLevel.H});setTimeout(()=>{try{addBrandLogo();}catch(e){status.textContent=e.message;}},80);}catch(e){status.textContent=e.message;generated=false;download.disabled=true;}});
+ document.getElementById('qrGenerate').addEventListener('click',()=>{try{if(!window.QRCode)throw new Error('QR library load nahi hui. Internet connection check karo.');const data=payload();preview.innerHTML='';generated=false;download.disabled=true;new QRCode(preview,{text:data,width:260,height:260,colorDark:document.getElementById('qrForeground').value,colorLight:document.getElementById('qrBackground').value,correctLevel:QRCode.CorrectLevel.H});setTimeout(()=>{try{addBrandLogo();}catch(e){status.textContent=e.message;}},120);}catch(e){status.textContent=e.message;generated=false;download.disabled=true;}});
  download.addEventListener('click',()=>{if(!generated)return;const canvas=preview.querySelector('canvas');if(!canvas){status.textContent='QR image ready nahi hai. Dobara generate karo.';return;}const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='tapas-mandal-branded-qr.png';document.body.appendChild(a);a.click();a.remove();});
  window.openQRStudio=function(){page.classList.add('active');page.setAttribute('aria-hidden','false');document.getElementById('premiumFeaturesPage')?.classList.remove('active');document.body.style.overflow='hidden';};
  function close(){page.classList.remove('active');page.setAttribute('aria-hidden','true');document.body.style.overflow='';}
