@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Free Background Remover Online – Transparent PNG | Tapas Mandal</title>
+<meta name="description" content="Remove image backgrounds online for free with Tapas Mandal's browser-based background remover. Create transparent PNG images, preview results and download without uploading your photo to a server.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Tapas Mandal">
+<link rel="canonical" href="https://tapas-portfolio-theta.vercel.app/background-remover.html">
+<link rel="icon" type="image/png" href="./logo.png.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Background Remover Online | Tapas Mandal">
+<meta property="og:description" content="Remove image backgrounds in your browser and download transparent PNG images.">
+<meta property="og:url" content="https://tapas-portfolio-theta.vercel.app/background-remover.html">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Free Background Remover by Tapas Mandal",
+ "url":"https://tapas-portfolio-theta.vercel.app/background-remover.html",
+ "applicationCategory":"MultimediaApplication",
+ "operatingSystem":"Any device with a modern browser",
+ "browserRequirements":"Requires JavaScript and an internet connection to load the AI model",
+ "description":"A browser-based image background removal tool that creates transparent PNG images. Image processing runs on the user's device.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+ "creator":{"@type":"Person","name":"Tapas Mandal","url":"https://tapas-portfolio-theta.vercel.app/"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"Is this background remover free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool is provided free to use. It runs in a modern browser and creates a transparent PNG result."}},
+  {"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"The background-removal processing runs on your device. The selected photo is not uploaded to a background-removal server by this page. The AI model files need to be downloaded when the tool is first used."}},
+  {"@type":"Question","name":"Which image formats can I use?","acceptedAnswer":{"@type":"Answer","text":"You can select common image formats supported by your browser, including JPG, PNG and WebP. The result can be downloaded as a transparent PNG."}},
+  {"@type":"Question","name":"Why can processing take time?","acceptedAnswer":{"@type":"Answer","text":"The browser may need to download AI model files and process the image on your device. High-detail mode can take longer and use more memory."}}
+ ]
+}
+</script>
+<style>
+:root{--bg:#090909;--panel:#121212;--gold:#d7ad62;--gold2:#f2d49a;--text:#f5f1e9;--muted:#aaa39a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+a{color:var(--gold2)}.wrap{width:min(980px,92%);margin:auto}
+header{border-bottom:1px solid #302719;background:#0c0b09}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:800;letter-spacing:1.5px;color:var(--gold2);text-decoration:none}.back{border:1px solid var(--gold);border-radius:30px;padding:8px 15px;text-decoration:none;font-size:13px}
+.hero{padding:52px 0 26px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:bold}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.1;margin:12px 0;color:var(--gold2)}.hero p{color:#c3baad;max-width:760px;font-size:17px}.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.trust span{border:1px solid #4b3a20;border-radius:30px;padding:6px 12px;color:#e5c98e;font-size:12px}
+.content{padding:22px 0 48px}.info{background:linear-gradient(145deg,#17130d,#101010);border:1px solid rgba(215,173,98,.25);border-radius:14px;padding:22px;margin:22px 0}.info h2,.faq h2{color:var(--gold2);font-size:24px;margin:0 0 10px}.info p,.faq p{color:#b9b0a3;margin:8px 0}.steps{padding-left:22px;color:#c8c0b4}.steps li{padding:4px 0}.faq details{background:#121212;border:1px solid #302719;border-radius:10px;padding:14px 16px;margin:10px 0}.faq summary{color:var(--gold2);font-weight:bold;cursor:pointer}.faq p{margin-bottom:0}.footer{border-top:1px solid #302719;padding:24px 0;color:#958c80;font-size:13px}
+
+#backgroundStudio{display:block!important;position:static!important;inset:auto!important;z-index:auto!important;background:transparent!important;overflow:visible!important;padding:0!important}
+#backgroundStudio.active{display:block}
+.bgstudio-shell{width:min(920px,100%);margin:20px auto;background:linear-gradient(145deg,#17130d,#090909);border:1px solid rgba(215,173,98,.55);border-radius:16px;padding:clamp(16px,3vw,30px);box-shadow:0 20px 70px #000}
+.bgstudio-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:8px}
+.bgstudio-title{font-size:clamp(25px,5vw,38px);color:var(--gold2);line-height:1.15}
+.bgstudio-sub{color:var(--muted);font-size:14px;margin:8px 0 22px}
+.bgstudio-close{border:1px solid var(--gold);background:#17130d;color:var(--gold2);border-radius:9px;width:42px;height:42px;font-size:25px;cursor:pointer}
+.bgstudio-upload{display:block;border:1px dashed var(--gold);border-radius:12px;padding:22px;text-align:center;color:var(--gold2);background:#100e0a;cursor:pointer}
+.bgstudio-upload input{display:none}
+.bgstudio-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.bgstudio-btn{border:1px solid var(--gold);background:#17130d;color:var(--gold2);border-radius:7px;padding:12px 17px;font-weight:700;cursor:pointer}
+.bgstudio-btn.primary{background:linear-gradient(120deg,#f0cf8a,#b9873e);color:#171008}
+.bgstudio-btn:disabled{opacity:.45;cursor:not-allowed}
+.bgstudio-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.bgstudio-preview figure{min-width:0;margin:0;background:#0b0b0b;border:1px solid #393027;border-radius:10px;padding:10px}
+.bgstudio-preview figcaption{color:var(--gold2);font-size:12px;margin:0 0 8px;letter-spacing:.7px}
+.bgstudio-preview img{width:100%;height:260px;object-fit:contain;display:block;border-radius:6px;background-color:#111;background-image:linear-gradient(45deg,#252525 25%,transparent 25%),linear-gradient(-45deg,#252525 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#252525 75%),linear-gradient(-45deg,transparent 75%,#252525 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+#bgStudioResult{background-color:#111}
+.bgstudio-options{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:13px}
+.bgstudio-options input[type=color]{width:42px;height:36px;border:1px solid var(--gold);background:#111;border-radius:6px;padding:2px}
+.bgstudio-status{min-height:24px;color:var(--gold2);font-size:13px;margin-top:14px;line-height:1.5}
+
+/* FUTURISTIC BACKGROUND REMOVAL LOADER */
+.bgstudio-loader{display:none;position:relative;margin:12px 0 18px;padding:15px 16px 14px;border:1px solid rgba(215,173,98,.48);border-radius:12px;background:linear-gradient(110deg,rgba(215,173,98,.10),rgba(15,13,10,.96) 45%,rgba(215,173,98,.06));overflow:hidden;box-shadow:inset 0 0 22px rgba(215,173,98,.06),0 8px 28px rgba(0,0,0,.22)}
+.bgstudio-loader.active{display:block;animation:studioLoaderIn .35s ease both}
+.bgstudio-loader:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,rgba(242,212,154,.10) 48%,transparent 70%);transform:translateX(-100%);animation:studioScan 2.4s linear infinite;pointer-events:none}
+.bgstudio-loader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.bgstudio-loader-label{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1.6px}
+.bgstudio-loader-state{color:#c8bda9;font-size:11px;letter-spacing:.5px}
+.bgstudio-loader-track{height:5px;margin:13px 0 10px;border-radius:99px;background:#332a1d;overflow:hidden;position:relative;z-index:1}
+.bgstudio-loader-fill{height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#9b7137,#f6dda7,#c4944b);box-shadow:0 0 12px rgba(242,212,154,.55);animation:studioLoad 1.5s ease-in-out infinite alternate}
+.bgstudio-loader.done .bgstudio-loader-fill{width:100%;animation:none}
+.bgstudio-loader.done .bgstudio-loader-track{background:#4b3b20}
+.bgstudio-loader.error .bgstudio-loader-fill{background:#bd765c;animation:none;width:100%}
+.bgstudio-loader-status{position:relative;z-index:1;color:#d9c8a6;font-size:12px;line-height:1.5;min-height:18px}
+.bgstudio-loader-pulse{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#f2d49a;box-shadow:0 0 10px #f2d49a;animation:studioPulse 1s ease-in-out infinite alternate}
+.bgstudio-loader.done .bgstudio-loader-pulse{background:#9bc58d;box-shadow:0 0 10px #9bc58d;animation:none}
+.bgstudio-loader.error .bgstudio-loader-pulse{background:#df9276;box-shadow:0 0 10px #df9276;animation:none}
+@keyframes studioLoad{from{transform:translateX(-8%);width:28%}to{transform:translateX(230%);width:42%}}
+@keyframes studioScan{to{transform:translateX(100%)}}
+@keyframes studioPulse{to{opacity:.35;transform:scale(.75)}}
+@keyframes studioLoaderIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.bgstudio-loader:before,.bgstudio-loader-fill,.bgstudio-loader-pulse{animation:none!important}}
+
+.bgstudio-note{color:#938a7c;font-size:11px;line-height:1.6;margin-top:14px}
+@media(max-width:600px){.bgstudio-preview{grid-template-columns:1fr}.bgstudio-preview img{height:220px}.bgstudio-shell{margin:4px auto}.bgstudio-actions .bgstudio-btn{flex:1}}
+body[data-theme="light"] #backgroundStudio{background:rgba(25,20,13,.94)}
+body[data-theme="light"] .bgstudio-shell{background:#fffdf8;color:#211b12}
+body[data-theme="light"] .bgstudio-upload{background:#f8f0e2}
+body[data-theme="light"] .bgstudio-preview figure{background:#f4ecdf;border-color:#d8bd8d}
+
+
+
+/* UNIVERSAL PREMIUM SHINE EFFECT */
+.hero .actions .btn,
+.premium-feature-trigger,
+.premium-feature-row,
+.premium-feature-open-page,
+.dock-item {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.hero .actions .btn::after,
+.premium-feature-trigger::after,
+.premium-feature-row::after,
+.premium-feature-open-page::after,
+.dock-item::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-65%;
+  left:-85%;
+  width:42%;
+  height:230%;
+  pointer-events:none;
+  transform:rotate(23deg);
+  background:linear-gradient(90deg,transparent,rgba(255,245,220,.24),transparent);
+  animation:universalButtonShine 5s ease-in-out infinite;
+}
+.hero .actions .btn > *,
+.premium-feature-trigger > *,
+.premium-feature-row > *,
+.premium-feature-open-page > *,
+.dock-item > * {position:relative;z-index:1}
+@keyframes universalButtonShine{0%,25%{left:-85%}70%,100%{left:145%}}
+@media(prefers-reduced-motion:reduce){
+ .hero .actions .btn::after,.premium-feature-trigger::after,.premium-feature-row::after,.premium-feature-open-page::after,.dock-item::after{animation:none}
+}
+/* Decorative navigation arrows removed as requested */
+.premium-feature-arrow{display:none!important}
+
+/* PREMIUM FEATURES - MATCH HOME ACTION BUTTONS, KEEP GOLD GLOW */
+.home-premium-wrap{
+  width:100%;
+  margin:30px 0 18px;
+  display:flex;
+  justify-content:flex-start;
+}
+.home-premium-btn{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:auto;
+  max-width:100%;
+  min-height:52px;
+  padding:13px 22px;
+  border:1px solid var(--gold);
+  border-radius:5px;
+  background:linear-gradient(115deg,#2b2112 0%,#17120b 48%,#302313 100%);
+  color:var(--gold2);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.5px;
+  white-space:nowrap;
+  cursor:pointer;
+  overflow:hidden;
+  box-shadow:0 0 0 1px rgba(215,173,98,.10),0 5px 18px rgba(215,173,98,.18),inset 0 0 14px rgba(215,173,98,.07);
+  animation:homePremiumPulse 2.8s ease-in-out infinite;
+  transition:transform .3s ease,background .3s ease,box-shadow .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.home-premium-btn::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-60%;
+  left:-70%;
+  width:45%;
+  height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,235,190,.22),transparent);
+  transform:rotate(22deg);
+  animation:homePremiumShine 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.home-premium-btn span{position:relative;z-index:1}
+.home-premium-btn span:first-child{font-size:18px}
+.home-premium-btn span:last-child{margin-left:2px;font-size:16px}
+.home-premium-btn:hover{
+  transform:translateY(-3px);
+  background:linear-gradient(115deg,#f0cf8a,#b9873e,#e5bd72);
+  color:#090909;
+  box-shadow:0 10px 30px rgba(215,173,98,.3),0 0 24px rgba(215,173,98,.35);
+}
+.home-premium-btn:active{transform:scale(.98)}
+@keyframes homePremiumPulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(215,173,98,.08),0 5px 16px rgba(215,173,98,.14),inset 0 0 12px rgba(215,173,98,.05)}
+  50%{box-shadow:0 0 0 1px rgba(242,212,154,.28),0 5px 22px rgba(215,173,98,.38),inset 0 0 18px rgba(215,173,98,.12)}
+}
+@keyframes homePremiumShine{
+  0%,35%{left:-70%}
+  75%,100%{left:140%}
+}
+@media(max-width:600px){
+  .home-premium-wrap{
+    width:100%;
+    margin:26px 0 22px;
+    justify-content:flex-start;
+  }
+  .home-premium-btn{
+    width:auto;
+    max-width:100%;
+    height:52px;
+    min-height:52px;
+    padding:13px 22px;
+    font-size:14px;
+    letter-spacing:.5px;
+    border-width:1px;
+    border-radius:5px;
+    gap:10px;
+  }
+  .home-premium-btn span:first-child{font-size:18px}
+  .home-premium-btn span:last-child{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-premium-btn,.home-premium-btn::before{animation:none}
+}
+
+
+
+/* FLOATING GLASS NAVIGATION DOCK */
+.floating-nav-dock{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+  width:min(94%,520px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:center;gap:5px;padding:9px 10px;
+  background:rgba(20,19,29,.76);border:1px solid rgba(215,173,98,.28);
+  border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 8px 30px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.10);
+  z-index:2000;
+}
+.floating-nav-dock a,.floating-nav-dock button{
+  min-width:0;min-height:52px;padding:6px 2px;border:1px solid transparent;border-radius:17px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:transparent;color:#c9c5d4;text-decoration:none;font-family:inherit;font-size:10px;font-weight:500;line-height:1.1;
+  cursor:pointer;transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.floating-nav-dock svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.floating-nav-dock .dock-item.active,.floating-nav-dock .dock-item:focus-visible{
+  color:#f2d59b;background:linear-gradient(135deg,rgba(215,173,98,.23),rgba(135,112,190,.18));
+  border-color:rgba(215,173,98,.72);box-shadow:0 0 16px rgba(215,173,98,.25),inset 0 0 12px rgba(215,173,98,.08);
+}
+.floating-nav-dock .dock-item:active{transform:scale(.94)}
+.floating-nav-dock .dock-premium{color:#f2d59b}
+body{padding-bottom:90px}
+/* The dock replaces the separate back-to-top control; keep Instagram above it. */
+#backToTop{display:none!important}
+.floating-instagram{bottom:100px!important}
+@media(max-width:420px){
+ .floating-nav-dock{width:calc(100% - 28px);bottom:12px;padding:7px 7px;border-radius:21px;gap:2px}
+ .floating-nav-dock a,.floating-nav-dock button{min-height:49px;font-size:9px;border-radius:15px}
+ .floating-nav-dock svg{width:18px;height:18px}
+ .floating-instagram{bottom:88px!important;right:16px!important}
+ body{padding-bottom:82px}
+}
+@media(prefers-reduced-motion:reduce){.floating-nav-dock *{transition:none!important}}
+/* FINAL HOMEPAGE CTA SIZE: exact compact green-guide size, all three equal */
+@media (max-width: 700px) {
+  .hero .actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 146px)) !important;
+    grid-auto-rows: 35px !important;
+    justify-content: start !important;
+    align-items: center !important;
+    gap: 11px !important;
+    width: 100% !important;
+  }
+  .hero .actions .btn {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 146px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    padding: 0 7px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+    flex: none !important;
+  }
+  /* Keep Explore on the first row; the other two share the second row. */
+  .hero .actions .btn:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .hero .actions .btn:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .hero .actions .btn:nth-child(3) { grid-column: 2; grid-row: 2; }
+}
+/* Premium Features remains separate and unchanged in size. */
+/* Keep the floating glass dock free of the moving shine streak. */
+.floating-nav-dock .dock-item::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+#backgroundStudio .bgstudio-shell{margin:18px auto 30px}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./index.html">TAPAS MANDAL</a><a class="back" href="./index.html">← Portfolio</a></div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="eyebrow">Free online image tool</div>
+ <h1>Free Background Remover Online</h1>
+ <p>Remove the background from a photo and create a transparent PNG in your browser. Upload an image, preview the result and download it. Your selected photo is processed on your device by the browser-based AI engine.</p>
+ <div class="trust"><span>Free to use</span><span>Transparent PNG</span><span>No account required</span><span>On-device processing</span></div>
+</section>
+<section class="content" aria-label="Background remover tool">
+ <div class="info"><h2>Remove your image background</h2><p>Choose a clear photo to begin. For smoother processing on mobile, start with Standard quality and an image under 15 MB.</p></div>
+<div id="backgroundStudio" class="active" role="region" aria-modal="true" aria-labelledby="bgStudioTitle">
+  <div class="bgstudio-shell">
+    <div class="bgstudio-top">
+      <div>
+        <div class="eyebrow">Premium Creative Tool</div>
+        <h2 class="bgstudio-title" id="bgStudioTitle">AI Background Studio</h2>
+      </div>
+      <button class="bgstudio-close" id="bgStudioClose" type="button" aria-label="Back to portfolio">←</button>
+    </div>
+    <p class="bgstudio-sub">Remove photo backgrounds in your browser and download a transparent PNG.</p>
+    <label class="bgstudio-upload" for="bgStudioFile">
+      <strong>＋ Choose a photo</strong><br><small>JPG, PNG or WebP · Select a clear subject for best results</small>
+      <input id="bgStudioFile" type="file" accept="image/*">
+    </label>
+    <div class="bgstudio-actions">
+      <button class="bgstudio-btn primary" id="bgStudioRemove" type="button" disabled>✦ Remove Background</button>
+      <button class="bgstudio-btn" id="bgStudioDownload" type="button" disabled>↓ Download PNG</button>
+      <button class="bgstudio-btn" id="bgStudioReset" type="button">Reset</button>
+    </div>
+    <div class="bgstudio-loader" id="bgStudioLoader" aria-live="polite" aria-hidden="true">
+      <div class="bgstudio-loader-top"><span class="bgstudio-loader-label">✦ AI BACKGROUND ENGINE</span><span class="bgstudio-loader-state" id="bgStudioLoaderState">INITIALIZING</span></div>
+      <div class="bgstudio-loader-track"><div class="bgstudio-loader-fill" id="bgStudioLoaderFill"></div></div>
+      <div class="bgstudio-loader-status"><span class="bgstudio-loader-pulse"></span><span id="bgStudioLoaderText">Preparing your image…</span></div>
+    </div>
+    <div class="bgstudio-options" style="margin-top:4px">
+      <label for="bgStudioQuality">Edge quality:</label>
+      <select id="bgStudioQuality" class="bgstudio-btn" style="max-width:100%;background:#17130d;color:var(--gold2)">
+        <option value="standard">Standard · mobile friendly</option>
+        <option value="high">High detail · slower</option>
+      </select>
+    </div>
+    <div class="bgstudio-preview">
+      <figure><figcaption>ORIGINAL PHOTO</figcaption><img id="bgStudioOriginal" alt="Original photo preview"></figure>
+      <figure><figcaption>BACKGROUND REMOVED</figcaption><img id="bgStudioResult" alt="Background removed preview"></figure>
+    </div>
+    <div class="bgstudio-options">
+      <span>Preview background:</span>
+      <button class="bgstudio-btn" type="button" data-bg="transparent">Transparent</button>
+      <button class="bgstudio-btn" type="button" data-bg="#ffffff">White</button>
+      <button class="bgstudio-btn" type="button" data-bg="#111111">Black</button>
+      <label for="bgStudioColor">Custom</label><input id="bgStudioColor" type="color" value="#d7ad62">
+    </div>
+    <p class="bgstudio-status" id="bgStudioStatus" role="status" aria-live="polite">Choose a photo to begin.</p>
+    <p class="bgstudio-note">High detail mode downloads a larger AI model and uses more phone memory; use Standard if your phone slows down. Processing runs on your device; your photo is not uploaded to a background-removal server. This tool uses IMG.LY Background Removal, licensed under AGPL-3.0. <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:underline">View source and licence</a>.</p>
+  </div>
+</div>
+ <div class="info"><h2>How to remove a background</h2><ol class="steps"><li>Tap <strong>Choose a photo</strong> and select a JPG, PNG or WebP image.</li><li>Choose Standard or High detail edge quality.</li><li>Tap <strong>Remove Background</strong> and keep the page open while the AI engine works.</li><li>Preview the transparent result and tap <strong>Download PNG</strong>.</li></ol></div>
+ <div class="info"><h2>Tips for a cleaner cutout</h2><p>Use a sharp, well-lit photo. Keep the subject clearly separated from the background and avoid heavy motion blur. High detail mode may preserve more fine edges, but it can take longer and use more phone memory.</p></div>
+ <section class="faq"><h2>Frequently asked questions</h2>
+  <details><summary>Is this background remover free?</summary><p>Yes. This tool is free to use and exports a transparent PNG.</p></details>
+  <details><summary>Are my photos uploaded to a server?</summary><p>The background-removal process runs on your device. The AI model files are downloaded by your browser when needed, but the selected photo is not uploaded to a background-removal server by this page.</p></details>
+  <details><summary>Which image formats are supported?</summary><p>Common browser-supported image formats such as JPG, PNG and WebP can be selected. The result is downloaded as a PNG.</p></details>
+  <details><summary>Why is the first removal slower?</summary><p>Your browser may need to download AI model files before processing. Later use may be faster if the browser has cached those files.</p></details>
+ </section>
+</section>
+</main>
+<footer class="footer"><div class="wrap">© <span id="year"></span> Tapas Mandal · <a href="./index.html">Graphic design portfolio</a></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script type="module">
+(() => {
+  const modal = document.getElementById('backgroundStudio');
+  const openLink = document.getElementById('openBackgroundStudio');
+  const closeBtn = document.getElementById('bgStudioClose');
+  const fileInput = document.getElementById('bgStudioFile');
+  const original = document.getElementById('bgStudioOriginal');
+  const result = document.getElementById('bgStudioResult');
+  const removeBtn = document.getElementById('bgStudioRemove');
+  const downloadBtn = document.getElementById('bgStudioDownload');
+  const resetBtn = document.getElementById('bgStudioReset');
+  const status = document.getElementById('bgStudioStatus');
+  const loader = document.getElementById('bgStudioLoader');
+  const loaderText = document.getElementById('bgStudioLoaderText');
+  const loaderState = document.getElementById('bgStudioLoaderState');
+  const colorPicker = document.getElementById('bgStudioColor');
+  const qualityPicker = document.getElementById('bgStudioQuality');
+  let sourceFile = null, sourceURL = '', resultURL = '', resultBlob = null, removeBackground = null, busy = false;
+
+  function show(){ modal.classList.add('active'); document.body.style.overflow='hidden'; }
+  function hide(){ window.location.href='./index.html'; }
+  window.openBackgroundStudio = show;
+  openLink?.addEventListener('click', e => { e.preventDefault(); show(); });
+  closeBtn.addEventListener('click', hide);
+  modal.addEventListener('click', e => { if(e.target === modal) hide(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && modal.classList.contains('active')) hide(); });
+
+  function setStatus(message){ status.textContent = message; }
+  function setLoader(message,state){
+    loader.classList.add('active');loader.classList.remove('done','error');
+    loader.setAttribute('aria-hidden','false');loaderText.textContent=message;
+    loaderState.textContent=state||'PROCESSING';
+  }
+  function clearURL(url){ if(url) URL.revokeObjectURL(url); }
+  function reset(){
+    if(busy) return;
+    clearURL(sourceURL); clearURL(resultURL);
+    sourceFile=null;sourceURL='';resultURL='';resultBlob=null;
+    fileInput.value='';original.removeAttribute('src');result.removeAttribute('src');
+    removeBtn.disabled=true;downloadBtn.disabled=true;
+    result.style.backgroundColor='#111';
+    setStatus('Choose a photo to begin.');
+    loader.classList.remove('active','done','error');loader.setAttribute('aria-hidden','true');
+  }
+  fileInput.addEventListener('change', () => {
+    if(busy) return;
+    const file=fileInput.files && fileInput.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')){setStatus('Please select a valid image file.');return;}
+    if(file.size > 15*1024*1024){setStatus('Please choose an image smaller than 15 MB for smoother mobile processing.');fileInput.value='';return;}
+    clearURL(sourceURL);clearURL(resultURL);
+    sourceFile=file;sourceURL=URL.createObjectURL(file);resultURL='';resultBlob=null;
+    original.src=sourceURL;result.removeAttribute('src');
+    removeBtn.disabled=false;downloadBtn.disabled=true;
+    setStatus('Photo ready. Tap “Remove Background”.');
+    loader.classList.remove('active','done','error');loader.setAttribute('aria-hidden','true');
+  });
+  async function makeMobileFriendlyImage(file,maxSide){
+    // Standard mode reduces memory use; High detail preserves more fine hair/edge detail.
+    maxSide = maxSide || 1024;
+    let bitmap;
+    if('createImageBitmap' in window){
+      bitmap=await createImageBitmap(file);
+    }else{
+      const tempURL=URL.createObjectURL(file);
+      try{
+        const img=new Image();
+        img.src=tempURL;
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
+        const canvas=document.createElement('canvas');
+        const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+        canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        const ctx=canvas.getContext('2d',{alpha:false});
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not resize the photo.')),'image/jpeg',0.88));
+      }finally{URL.revokeObjectURL(tempURL);}
+    }
+    try{
+      const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+      canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=canvas.getContext('2d',{alpha:false});
+      ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+      return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not resize the photo.')),'image/jpeg',0.88));
+    }finally{bitmap.close?.();}
+  }
+  async function loadEngine(){
+    if(removeBackground) return removeBackground;
+    setStatus('Connecting to the AI engine… Keep this page open and use a stable internet connection.');
+    // jsDelivr's browser ESM build bundles the library dependencies more reliably
+    // for a standalone HTML page than the previous unbundled esm.sh import.
+    const module = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+    removeBackground = module.default || module.removeBackground;
+    if(typeof removeBackground !== 'function'){
+      throw new Error('The background-removal module loaded, but its main function was not found.');
+    }
+    return removeBackground;
+  }
+  removeBtn.addEventListener('click', async () => {
+    if(!sourceFile || busy) return;
+    busy=true;removeBtn.disabled=true;downloadBtn.disabled=true;
+    setLoader('Connecting to the AI engine…','INITIALIZING');
+    setStatus('AI background removal is running…');
+    try{
+      const remove=await loadEngine();
+      setLoader('Preparing a mobile-friendly copy of your photo…','PREPARING IMAGE');
+      setStatus('Preparing a smaller copy of your photo to protect mobile memory…');
+      const highDetail=qualityPicker.value==='high';
+      const mobileImage=await makeMobileFriendlyImage(sourceFile,highDetail?1280:1024);
+      const startMessage=highDetail?'High-detail AI is working. This may take longer…':'AI is detecting the subject and refining its edges…';
+      setLoader(startMessage,'AI PROCESSING');
+      setStatus(startMessage+' Keep this page open.');
+      const blob=await remove(mobileImage,{
+        publicPath:'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
+        model:highDetail?'isnet_fp16':'isnet_quint8',
+        device:'cpu',
+        proxyToWorker:true,
+        debug:true,
+        output:{format:'image/png',quality:0.8,type:'foreground'},
+        progress:(key,current,total)=>{
+          if(key && key.startsWith('compute:')){
+            const stage=key.replace('compute:','').replace(/[-_]/g,' ');
+            const message='AI processing: '+stage+'… Please wait.';
+            setLoader(message,'REFINING EDGES');setStatus(message);
+          } else if(total>0){
+            const pct=Math.min(100,Math.round(current/total*100));
+            const message='Downloading AI files: '+pct+'%';
+            setLoader(message,'DOWNLOADING AI MODEL');setStatus(message);
+          } else if(key){ setLoader('Preparing AI files…','PREPARING MODEL');setStatus('Preparing AI files…'); }
+        }
+      });
+      if(!(blob instanceof Blob) || blob.size===0) throw new Error('AI engine returned an empty image.');
+      clearURL(resultURL);resultBlob=blob;resultURL=URL.createObjectURL(blob);
+      result.src=resultURL;downloadBtn.disabled=false;
+      loader.classList.remove('error');loader.classList.add('done');
+      loaderState.textContent='COMPLETE';loaderText.textContent='Background removed successfully. Your transparent PNG is ready.';
+      setStatus('Done! Your background is transparent. You can now download the PNG.');
+    }catch(err){
+      console.error('Background removal failed:',err);
+      const detail=(err && (err.message || err.toString())) ? (err.message || err.toString()) : 'Unknown error';
+      loader.classList.remove('done');loader.classList.add('error');
+      loaderState.textContent='NEEDS ATTENTION';loaderText.textContent='Processing failed. '+detail;
+      setStatus('Processing failed: '+detail+'. Try closing other apps and using a smaller photo.');
+    }finally{busy=false;removeBtn.disabled=!sourceFile;}
+  });
+  downloadBtn.addEventListener('click',()=>{
+    if(!resultBlob)return;
+    const a=document.createElement('a');a.href=resultURL;a.download='tapas-background-removed.png';
+    document.body.appendChild(a);a.click();a.remove();
+  });
+  resetBtn.addEventListener('click',reset);
+  document.querySelectorAll('[data-bg]').forEach(btn=>btn.addEventListener('click',()=>{
+    const bg=btn.dataset.bg;
+    result.style.backgroundColor=bg==='transparent'?'#111':bg;
+    result.style.backgroundImage=bg==='transparent'
+      ? 'linear-gradient(45deg,#252525 25%,transparent 25%),linear-gradient(-45deg,#252525 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#252525 75%),linear-gradient(-45deg,transparent 75%,#252525 75%)'
+      : 'none';
+  }));
+  colorPicker.addEventListener('input',()=>{
+    result.style.backgroundColor=colorPicker.value;result.style.backgroundImage='none';
+  });
+})();
+</script>
+</body></html>
