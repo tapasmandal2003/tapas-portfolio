@@ -1498,6 +1498,10 @@ body[data-theme="light"] .hero .actions .btn:not(.primary):hover{background:var(
 .premium-feature-open-page{display:flex;width:100%;justify-content:space-between;align-items:center;padding:14px 15px;border:1px solid rgba(215,173,98,.42);border-radius:9px;background:#19140d;color:var(--gold2);font:inherit;text-align:left;cursor:pointer}
 .premium-feature-open-page:hover{background:var(--gold);color:#090909}
 .premium-feature-disabled{opacity:.62;cursor:default;filter:saturate(.65)}
+/* QR CODE STUDIO */
+#qrCodeStudio{display:none;position:fixed;inset:0;z-index:220000;overflow-y:auto;background:radial-gradient(circle at 50% 0%,rgba(215,173,98,.13),transparent 38%),#090909;color:#f5f1e9;padding:22px 14px 100px}
+#qrCodeStudio.active{display:block;animation:premiumPageIn .28s ease both}
+.qr-shell{width:min(720px,100%);margin:0 auto}.qr-top{display:flex;align-items:center;gap:14px;margin:8px 0 22px}.qr-back{width:43px;height:43px;border:1px solid rgba(215,173,98,.55);border-radius:12px;background:#17130d;color:#f2d49a;font-size:24px;cursor:pointer}.qr-title{font-size:clamp(23px,6vw,32px);margin:0;color:#f2d49a}.qr-sub{color:#aaa095;font-size:13px;line-height:1.6;margin:0 0 20px}.qr-card{border:1px solid rgba(215,173,98,.3);border-radius:16px;background:linear-gradient(145deg,#17130e,#101010);padding:17px;margin-bottom:15px}.qr-label{display:block;color:#e8c98d;font-size:12px;font-weight:700;margin:0 0 7px}.qr-control{width:100%;box-sizing:border-box;border:1px solid rgba(215,173,98,.32);border-radius:10px;background:#090909;color:#f5f1e9;padding:12px;font:inherit;margin-bottom:14px;outline:none}.qr-control:focus{border-color:#d7ad62}.qr-color-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qr-color-row input{width:100%;height:43px;border:1px solid rgba(215,173,98,.3);border-radius:9px;background:#090909;padding:4px}.qr-primary,.qr-secondary{width:100%;border:1px solid #d7ad62;border-radius:11px;padding:13px;background:linear-gradient(110deg,#e7c17c,#b9893e);color:#090909;font-weight:800;font-size:14px;cursor:pointer}.qr-secondary{background:#17130d;color:#f2d49a;margin-top:10px}.qr-preview{display:flex;align-items:center;justify-content:center;min-height:230px;border:1px dashed rgba(215,173,98,.42);border-radius:13px;background:#fff;padding:14px}.qr-preview canvas,.qr-preview img{max-width:100%;height:auto}.qr-note{font-size:11px;line-height:1.5;color:#aaa095;margin:12px 0 0}.qr-status{font-size:12px;color:#e8c98d;min-height:18px;margin-top:10px}
 @keyframes premiumPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#premiumFeaturesPage.active{animation:none}.premium-feature-row{transition:none}}
 
@@ -1619,7 +1623,8 @@ body[data-theme="light"] .filehub-select{background:#fff;color:#211b12}
       <button class="premium-feature-row" type="button" data-open-file-hub>
         <span class="premium-feature-number">03</span><span class="premium-feature-copy"><span class="premium-feature-name">File Sharing Hub</span><span class="premium-feature-desc">Upload files up to 50 MB and share a secure, time-limited link.</span></span><span class="premium-feature-arrow">✦</span>
       </button>
-      <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">04</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">More premium features will be added soon.</span></span><span class="premium-feature-arrow">✦</span></div>
+      <button class="premium-feature-row" type="button" data-open-qr-studio><span class="premium-feature-number">04</span><span class="premium-feature-copy"><span class="premium-feature-name">QR Code Studio</span><span class="premium-feature-desc">Create custom Static QR codes and explore Dynamic QR tools.</span></span><span class="premium-feature-arrow">✦</span></button>
+      <div class="premium-feature-row premium-feature-disabled" aria-disabled="true"><span class="premium-feature-number">05</span><span class="premium-feature-copy"><span class="premium-feature-name">Coming Soon</span><span class="premium-feature-desc">More premium features will be added soon.</span></span><span class="premium-feature-arrow">✦</span></div>
     </div>
   </div>
 </section>
@@ -2737,6 +2742,46 @@ body{padding-bottom:90px}
 </script>
 
 
+
+<!-- QR CODE STUDIO PAGE -->
+<section id="qrCodeStudio" aria-label="QR Code Studio" aria-hidden="true">
+  <div class="qr-shell">
+    <div class="qr-top"><button class="qr-back" id="qrStudioBack" type="button" aria-label="Back">←</button><h2 class="qr-title">✦ QR Code Studio</h2></div>
+    <p class="qr-sub">Create a Static QR code, customize its colors and download it as a PNG. Dynamic QR management will be added in the next stage.</p>
+    <div class="qr-card">
+      <label class="qr-label" for="qrType">QR Code Type</label>
+      <select class="qr-control" id="qrType">
+        <option value="url">Website / URL</option><option value="text">Plain Text</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone Number</option><option value="email">Email</option><option value="wifi">Wi-Fi</option><option value="upi">UPI Payment</option>
+      </select>
+      <label class="qr-label" for="qrInput">Enter Details</label>
+      <textarea class="qr-control" id="qrInput" rows="3" placeholder="https://example.com"></textarea>
+      <p class="qr-note" id="qrHelp">Enter the complete website link, including https://</p>
+      <div class="qr-color-row">
+        <div><label class="qr-label" for="qrForeground">QR Color</label><input id="qrForeground" type="color" value="#090909"></div>
+        <div><label class="qr-label" for="qrBackground">Background</label><input id="qrBackground" type="color" value="#ffffff"></div>
+      </div>
+      <button class="qr-primary" id="qrGenerate" type="button">Generate QR Code</button>
+      <div class="qr-status" id="qrStatus" role="status"></div>
+    </div>
+    <div class="qr-card"><span class="qr-label">QR Preview</span><div class="qr-preview" id="qrPreview"><span style="color:#777;font-size:13px">Your QR code will appear here</span></div><button class="qr-secondary" id="qrDownload" type="button" disabled>Download PNG</button><p class="qr-note">Static QR: information is fixed inside the code and does not expire. Keep the QR preview clear for reliable scanning.</p></div>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+ const page=document.getElementById('qrCodeStudio'), preview=document.getElementById('qrPreview'), type=document.getElementById('qrType'), input=document.getElementById('qrInput'), help=document.getElementById('qrHelp'), status=document.getElementById('qrStatus'), download=document.getElementById('qrDownload');
+ let generated=false;
+ const hints={url:'Enter the complete website link, including https://',text:'Enter any text you want to share.',whatsapp:'Enter phone number with country code, e.g. 919876543210.',phone:'Enter phone number with country code.',email:'Enter an email address.',wifi:'Enter Wi-Fi name and password separated by | (Example: MyWiFi|mypassword).',upi:'Enter your UPI ID (Example: name@bank).'};
+ type.addEventListener('change',()=>{help.textContent=hints[type.value];input.placeholder=type.value==='wifi'?'WiFiName|Password':type.value==='upi'?'name@bank':type.value==='url'?'https://example.com':'Enter details here';});
+ function payload(){const v=input.value.trim();if(!v)throw new Error('Pehle details enter karo.');switch(type.value){case'url':if(!/^https?:\/\//i.test(v))throw new Error('Website link https:// se shuru hona chahiye.');return v;case'whatsapp':{const n=v.replace(/[^0-9]/g,'');if(n.length<8)throw new Error('WhatsApp number country code ke saath enter karo.');return 'https://wa.me/'+n;}case'phone':return 'tel:'+v.replace(/\s+/g,'');case'email':return 'mailto:'+v;case'wifi':{const parts=v.split('|');if(!parts[0]||parts.length<2)throw new Error('Wi-Fi format: NetworkName|Password');return 'WIFI:T:WPA;S:'+parts[0].replace(/[\;,:"]/g,'\$&')+';P:'+parts.slice(1).join('|').replace(/[\;,:"]/g,'\$&')+';;';}case'upi':return 'upi://pay?pa='+encodeURIComponent(v)+'&cu=INR';default:return v;}}
+ document.getElementById('qrGenerate').addEventListener('click',()=>{try{if(!window.QRCode)throw new Error('QR library load nahi hui. Internet connection check karo.');const data=payload();preview.innerHTML='';new QRCode(preview,{text:data,width:220,height:220,colorDark:document.getElementById('qrForeground').value,colorLight:document.getElementById('qrBackground').value,correctLevel:QRCode.CorrectLevel.H});generated=true;download.disabled=false;status.textContent='QR code ready! Ab PNG download kar sakte ho.';}catch(e){status.textContent=e.message;generated=false;download.disabled=true;}});
+ download.addEventListener('click',()=>{if(!generated)return;const canvas=preview.querySelector('canvas');const img=preview.querySelector('img');let url=canvas?canvas.toDataURL('image/png'):img?.src;if(!url){status.textContent='QR image ready nahi hai. Dobara generate karo.';return;}const a=document.createElement('a');a.href=url;a.download='tapas-qr-code.png';document.body.appendChild(a);a.click();a.remove();});
+ window.openQRStudio=function(){page.classList.add('active');page.setAttribute('aria-hidden','false');document.getElementById('premiumFeaturesPage')?.classList.remove('active');document.body.style.overflow='hidden';};
+ function close(){page.classList.remove('active');page.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-open-qr-studio]')){e.preventDefault();window.openQRStudio();}if(e.target.closest('#qrStudioBack')){e.preventDefault();close();}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('active'))close();});
+})();
+</script>
 
 <!-- FILE SHARING HUB PAGE -->
 <section id="fileSharingHub" aria-label="File Sharing Hub" aria-hidden="true">
